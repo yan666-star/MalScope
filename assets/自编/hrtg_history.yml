@@ -1,0 +1,22 @@
+title: 'LAB hrtg Execution History'
+id: 'faa32d2d-6e52-53d6-af8e-8b7310cdaac6'
+status: 'experimental'
+description: 'Windows compatibility and BAM records corroborate the hrtg executable path.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'registry_set'
+detection:
+    compat:
+        TargetObject|contains: '\AppCompatFlags\Compatibility Assistant\Store\'
+        TargetObject|endswith: '\2-hrtg.exe'
+        Details: 'Binary Data'
+    bam:
+        TargetObject|contains: '\Services\bam\State\UserSettings\'
+        TargetObject|endswith: '\2-hrtg.exe'
+        Details: 'Binary Data'
+    condition: 'compat or bam'
+level: 'medium'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

@@ -1,0 +1,18 @@
+title: 课程 · Lab01-01.dll · 回环地址网络连接
+id: b831f4a0-4fc9-5596-a264-cb727f5a5ea6
+status: experimental
+description: 回环地址网络连接
+author: MalScope Lab
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    DestinationIp: 127.26.152.13
+    DestinationPort: 80
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1071

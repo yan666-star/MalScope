@@ -1,0 +1,34 @@
+title: 'LAB BUG32 Persistence And Policy Changes'
+id: '36ff8b4f-0d68-55c6-adb2-8860e2a24eee'
+status: 'experimental'
+description: 'BUG32 shell persistence, wallpaper and script-driven restrictions on administration tools.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'registry_set'
+detection:
+    writer:
+        Image|endswith: '\wscript.exe'
+    shell:
+        TargetObject|endswith: '\Windows NT\CurrentVersion\Winlogon\Shell'
+        Details|contains|all:
+            - 'wscript.exe'
+            - '\bug32\runner.vbs'
+    wallpaper:
+        TargetObject|endswith: '\Policies\System\wallpaper'
+        Details|endswith: '\bug32\whitescr.png'
+    restrict:
+        TargetObject|endswith:
+            - '\Policies\System\DisableTaskMgr'
+            - '\Policies\System\DisableRegistryTools'
+            - '\Policies\Explorer\NoWinKeys'
+            - '\Windows Defender\DisableAntiSpyware'
+        Details: 'DWORD (0x00000001)'
+    uac:
+        TargetObject|endswith: '\Policies\System\ConsentPromptBehaviorAdmin'
+        Details: 'DWORD (0x00000000)'
+    condition: 'writer and (shell or wallpaper or restrict or uac)'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

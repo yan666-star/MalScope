@@ -1,0 +1,3 @@
+{"EventID":1,"RecordID":1,"UtcTime":"2026-01-01 08:00:00","Image":"C:\\Demo\\editor.exe","ProcessGuid":"{demo-1}","ProcessId":123,"ParentProcessGuid":"{demo-0}"}
+{"EventID":1,"RecordID":2,"UtcTime":"2026-01-01 08:00:01","Image":"C:\\Demo\\writer.exe","ProcessGuid":"{demo-2}","ProcessId":124,"ParentProcessGuid":"{demo-1}"}
+{"EventID":11,"RecordID":3,"UtcTime":"2026-01-01 08:00:02","Image":"C:\\Demo\\writer.exe","ProcessGuid":"{demo-2}","TargetFilename":"C:\\Demo\\inet_epar32.dll"}

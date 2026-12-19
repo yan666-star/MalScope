@@ -1,0 +1,30 @@
+title: 'LAB hrtg Wallpaper Hijack Flood'
+id: 'd5c9b307-64e1-4a8f-bb2d-0e7f1a9c3d48'
+status: 'experimental'
+description: 'Repeated writes to the desktop wallpaper values attributed to the sample; the run under analysis wrote these three values more than thirty-two thousand times.'
+author: 'Lab experiment'
+date: '2026-11-09'
+logsource:
+    product: 'windows'
+    service: 'sysmon'
+detection:
+    selection:
+        EventID: 13
+        Image|endswith:
+            - '\2-hrtg.exe'
+            - '\hrtg.exe'
+        TargetObject|endswith:
+            - '\Control Panel\Desktop\Wallpaper'
+            - '\Control Panel\Desktop\WallpaperStyle'
+            - '\Control Panel\Desktop\TileWallpaper'
+    condition: 'selection'
+fields:
+    - 'UtcTime'
+    - 'ProcessGuid'
+    - 'Image'
+    - 'EventType'
+    - 'TargetObject'
+    - 'Details'
+falsepositives:
+    - 'Wallpaper management software that rewrites the same three values in a loop'
+level: 'medium'

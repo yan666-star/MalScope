@@ -1,0 +1,16 @@
+title: 'LAB yhzll SHA256 Execution'
+id: '94b9ffe8-a6c9-5410-8570-3e027b8ac570'
+status: 'experimental'
+description: 'Known yhzll binary execution.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'process_creation'
+detection:
+    selection:
+        Hashes|contains: 'SHA256=131B141ACB1C4B1EB1B1654D7166FEEEF9DBA521CEE4216ABD2D9AD48370797B'
+    condition: 'selection'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

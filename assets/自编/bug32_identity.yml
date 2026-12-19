@@ -1,0 +1,16 @@
+title: 'LAB BUG32 SHA256 Execution'
+id: 'b3ca83de-d62e-5114-9816-5a69e05ed462'
+status: 'experimental'
+description: 'Known BUG32 binary execution.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'process_creation'
+detection:
+    selection:
+        Hashes|contains: 'SHA256=817A695E53A1D6E24F2C701751B4D18468F20698F30FADA420DFBA6E21A09797'
+    condition: 'selection'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

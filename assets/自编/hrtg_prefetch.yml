@@ -1,0 +1,18 @@
+title: 'LAB hrtg Prefetch Artifact'
+id: 'beec667b-16c8-5272-bd4a-f2b1715a5281'
+status: 'experimental'
+description: 'Windows creates the hrtg prefetch execution artifact.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'file_event'
+detection:
+    selection:
+        Image|endswith: '\svchost.exe'
+        TargetFilename|contains: '\Windows\Prefetch\2-HRTG.EXE-'
+        TargetFilename|endswith: '.pf'
+    condition: 'selection'
+level: 'medium'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

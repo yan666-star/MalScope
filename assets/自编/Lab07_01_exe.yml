@@ -1,0 +1,18 @@
+title: 课程 · Lab07-01.exe · MalService 注册及定时访问
+id: 1a26a9d3-a164-5ba9-a50f-c432e0c87c8d
+status: experimental
+description: MalService 注册及定时访问
+author: MalScope Lab
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|endswith: \Services\MalService\ImagePath
+    Details|contains: Lab07
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1543.003

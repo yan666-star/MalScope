@@ -1,0 +1,18 @@
+title: 课程 · Lab11-01.exe · GINA 注册表替换
+id: 05025c66-e1fc-5a2c-9e63-957d65df6e18
+status: experimental
+description: GINA 注册表替换
+author: MalScope Lab
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|endswith: \Winlogon\GinaDLL
+    Details|contains: msgina32.dll
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1556

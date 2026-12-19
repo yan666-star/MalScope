@@ -1,0 +1,37 @@
+title: 'LAB WannaCrypt0r Process Chain'
+id: '32578cbc-1ece-52be-9e1b-8579a87bd688'
+status: 'experimental'
+description: 'Decryptor/taskdl children, database process termination and hidden recycle staging.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'process_creation'
+detection:
+    parent:
+        ParentImage|endswith: '\1-WannaCrypt0r.exe'
+    payload:
+        Image|endswith:
+            - '\@WanaDecryptor@.exe'
+            - '\taskdl.exe'
+    kill:
+        Image|endswith: '\taskkill.exe'
+        CommandLine|contains|all:
+            - '/f'
+            - '/im'
+        CommandLine|contains:
+            - 'mysqld.exe'
+            - 'sqlwriter.exe'
+            - 'sqlserver.exe'
+            - 'MSExchange'
+            - 'Microsoft.Exchange.'
+    hide:
+        Image|endswith: '\attrib.exe'
+        CommandLine|contains|all:
+            - '+h'
+            - '+s'
+            - '\$RECYCLE'
+    condition: 'parent and (payload or kill or hide)'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

@@ -1,0 +1,36 @@
+title: 'LAB BossDaMajor MrsMajor Execution Chain'
+id: '653b5e4e-aa5d-5ccc-83ba-6e66af361169'
+status: 'experimental'
+description: 'Temp VBS, elevated MrsMajor launcher, media playback and script-driven short-delay reboot.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'process_creation'
+detection:
+    temp:
+        ParentImage|endswith: '\5-BossDaMajor.exe'
+        Image|endswith: '\wscript.exe'
+        CommandLine|contains|all:
+            - '\AppData\Local\Temp\'
+            - '.vbs'
+    scriptparent:
+        ParentImage|endswith: '\wscript.exe'
+    launcher:
+        Image|endswith: '\wscript.exe'
+        CommandLine|contains|all:
+            - '\mrsmajor\mrsmajorlauncher.vbs'
+            - 'RunAsAdministrator'
+    media:
+        Image|endswith: '\wmplayer.exe'
+        CommandLine|contains: '\mrsmajor\def_resource\f11.mp4'
+    reboot:
+        Image|endswith: '\shutdown.exe'
+        CommandLine|contains|all:
+            - '-r'
+            - '-t 03'
+        ParentCommandLine|contains: '\mrsmajor\mrsmajorlauncher.vbs'
+    condition: 'temp or (scriptparent and (launcher or media or reboot))'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

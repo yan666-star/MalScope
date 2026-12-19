@@ -1,0 +1,28 @@
+title: 'LAB hrtg Explorer Termination'
+id: 'a19d4e57-2b83-4c60-9f15-84e7c2b3d905'
+status: 'experimental'
+description: 'taskkill issued by the sample to force-terminate the shell, the same pattern seen in the yhzll sample.'
+author: 'Lab experiment'
+date: '2026-11-09'
+logsource:
+    product: 'windows'
+    category: 'process_creation'
+detection:
+    selection:
+        ParentImage|endswith:
+            - '\2-hrtg.exe'
+            - '\hrtg.exe'
+        Image|endswith: '\taskkill.exe'
+        CommandLine|contains|all:
+            - '/f'
+            - 'explorer.exe'
+    condition: 'selection'
+fields:
+    - 'UtcTime'
+    - 'ProcessGuid'
+    - 'Image'
+    - 'CommandLine'
+    - 'ParentImage'
+falsepositives:
+    - 'Shell restart maintenance performed by a same-named launcher'
+level: 'high'

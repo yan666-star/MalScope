@@ -1,0 +1,29 @@
+title: 'LAB hrtg Takeown On System32'
+id: 'c74a2f18-93d6-4e2a-b71c-6a8f0d3e5b92'
+status: 'experimental'
+description: 'takeown started from a batch shell to take recursive ownership of the System32 directory.'
+author: 'Lab experiment'
+date: '2026-11-09'
+logsource:
+    product: 'windows'
+    category: 'process_creation'
+detection:
+    selection:
+        ParentImage|endswith: '\cmd.exe'
+        Image|endswith:
+            - '\takeown.exe'
+            - '\icacls.exe'
+        CommandLine|contains|all:
+            - '\Windows\system32'
+            - '/r'
+    condition: 'selection'
+fields:
+    - 'UtcTime'
+    - 'ProcessGuid'
+    - 'Image'
+    - 'CommandLine'
+    - 'ParentImage'
+    - 'User'
+falsepositives:
+    - 'Administrator-initiated permission repair on System32 executed from a batch shell'
+level: 'high'

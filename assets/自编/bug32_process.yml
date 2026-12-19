@@ -1,0 +1,40 @@
+title: 'LAB BUG32 Script And Rename Chain'
+id: 'c8d79cd5-559d-5011-8c10-99b84e247a8e'
+status: 'experimental'
+description: 'Temp VBS launch, BUG32 staged scripts, directory enumeration and wildcard renaming.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'process_creation'
+detection:
+    temp:
+        ParentImage|endswith: '\3-BUG32.exe'
+        Image|endswith: '\wscript.exe'
+        CommandLine|contains|all:
+            - '\AppData\Local\Temp\'
+            - '.vbs'
+    script:
+        ParentImage|endswith: '\wscript.exe'
+        Image|endswith: '\wscript.exe'
+        CommandLine|contains:
+            - '\BUG32\admin.vbs'
+            - '\bug32\jaq.vbs'
+    shell:
+        ParentImage|endswith: '\wscript.exe'
+        Image|endswith: '\cmd.exe'
+    enumerate:
+        CommandLine|contains|all:
+            - ' /c dir '
+            - '/s/b/o:n/a:d'
+            - '\BUG32\list.lnk'
+    rename:
+        CommandLine|contains|all:
+            - ' /c ren '
+            - '\Users\'
+            - '\*.*'
+            - '*.exe'
+    condition: 'temp or script or (shell and (enumerate or rename))'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

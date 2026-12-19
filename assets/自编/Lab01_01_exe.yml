@@ -1,0 +1,17 @@
+title: 课程 · Lab01-01.exe · 仿冒系统库落地
+id: ede871d8-4183-55a3-b18b-09f31f16fe02
+status: experimental
+description: 仿冒系统库落地
+author: MalScope Lab
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith: \kerne132.dll
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1574.001

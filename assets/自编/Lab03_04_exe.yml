@@ -1,0 +1,20 @@
+title: 课程 · Lab03-04.exe · 命令解释器删除实验文件
+id: 2ddecd00-20b3-5115-b33d-4edc8d13e79b
+status: experimental
+description: 命令解释器删除实验文件
+author: MalScope Lab
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: \cmd.exe
+    CommandLine|contains|all:
+    - del
+    - Lab03-04
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1070.004

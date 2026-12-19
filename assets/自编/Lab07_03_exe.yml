@@ -1,0 +1,17 @@
+title: 课程 · Lab07-03.exe · 映射文件与替换库写入
+id: 0005c732-8fe5-5907-9aee-06d1e9f056ef
+status: experimental
+description: 映射文件与替换库写入
+author: MalScope Lab
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith: \kerne132.dll
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1574.001

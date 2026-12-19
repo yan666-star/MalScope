@@ -1,0 +1,18 @@
+title: 课程 · Lab07-02.exe · 浏览器访问实验域名
+id: 730b2b44-9961-5cce-b342-8bfd655e7846
+status: experimental
+description: 浏览器访问实验域名
+author: MalScope Lab
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    QueryName|endswith: malwareanalysisbook.com
+    Image|endswith: \iexplore.exe
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1559.001

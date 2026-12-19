@@ -1,0 +1,17 @@
+title: 课程 · Lab07-03.dll · 仿冒库加载
+id: 04c227af-c0f3-5d19-bac6-222d44a81c69
+status: experimental
+description: 仿冒库加载
+author: MalScope Lab
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    ImageLoaded|endswith: \kerne132.dll
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1574.001

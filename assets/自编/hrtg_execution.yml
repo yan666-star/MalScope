@@ -1,0 +1,24 @@
+title: 'LAB hrtg Execution Fingerprint'
+id: 'e37b4d3b-0621-5e37-a832-43f3a38bc5ba'
+status: 'experimental'
+description: 'Identify hrtg through SHA256 or observed PE metadata and Explorer launch.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'process_creation'
+detection:
+    hash:
+        Hashes|contains: 'SHA256=E1764F7ADA1025AB76BC1AEDAF15388BCCAD85DC3A9BBDBF49CEB0A58C6C76C7'
+    metadata:
+        Product: '黑人抬棺病毒'
+        Company: '专业背锅的'
+        FileVersion: '1.0.2.0'
+        ParentImage|endswith: '\explorer.exe'
+        IntegrityLevel:
+            - 'Medium'
+            - 'High'
+    condition: 'hash or metadata'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

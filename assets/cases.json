@@ -1,0 +1,186 @@
+[
+  {
+    "name": "Lab01-01.exe",
+    "desc": "仿冒系统库落地",
+    "sha": "",
+    "log": "",
+    "group": "Lab01",
+    "tag": "T1574.001"
+  },
+  {
+    "name": "Lab01-01.dll",
+    "desc": "回环地址网络连接",
+    "sha": "",
+    "log": "",
+    "group": "Lab01",
+    "tag": "T1071"
+  },
+  {
+    "name": "Lab01-02.exe",
+    "desc": "MalService 服务映像",
+    "sha": "",
+    "log": "",
+    "group": "Lab01",
+    "tag": "T1543.003"
+  },
+  {
+    "name": "Lab01-03.exe",
+    "desc": "加壳残留与实验域名查询（待验证）",
+    "sha": "",
+    "log": "",
+    "group": "Lab01",
+    "tag": ""
+  },
+  {
+    "name": "Lab01-04.exe",
+    "desc": "更新程序路径写入",
+    "sha": "",
+    "log": "",
+    "group": "Lab01",
+    "tag": "T1105"
+  },
+  {
+    "name": "Lab03-01.exe",
+    "desc": "VideoDriver 启动项",
+    "sha": "",
+    "log": "",
+    "group": "Lab03",
+    "tag": "T1547.001"
+  },
+  {
+    "name": "Lab03-02.dll",
+    "desc": "IPRIP 服务 DLL 注册",
+    "sha": "",
+    "log": "",
+    "group": "Lab03",
+    "tag": "T1543.003"
+  },
+  {
+    "name": "Lab03-03.exe",
+    "desc": "服务宿主写入特征日志",
+    "sha": "",
+    "log": "",
+    "group": "Lab03",
+    "tag": "T1056.001"
+  },
+  {
+    "name": "Lab03-04.exe",
+    "desc": "命令解释器删除实验文件",
+    "sha": "",
+    "log": "",
+    "group": "Lab03",
+    "tag": "T1070.004"
+  },
+  {
+    "name": "Lab07-01.exe",
+    "desc": "MalService 注册及定时访问",
+    "sha": "",
+    "log": "",
+    "group": "Lab07",
+    "tag": "T1543.003"
+  },
+  {
+    "name": "Lab07-02.exe",
+    "desc": "浏览器访问实验域名",
+    "sha": "",
+    "log": "",
+    "group": "Lab07",
+    "tag": "T1559.001"
+  },
+  {
+    "name": "Lab07-03.exe",
+    "desc": "映射文件与替换库写入",
+    "sha": "",
+    "log": "",
+    "group": "Lab07",
+    "tag": "T1574.001"
+  },
+  {
+    "name": "Lab07-03.dll",
+    "desc": "仿冒库加载",
+    "sha": "",
+    "log": "",
+    "group": "Lab07",
+    "tag": "T1574.001"
+  },
+  {
+    "name": "Lab11-01.exe",
+    "desc": "GINA 注册表替换",
+    "sha": "",
+    "log": "",
+    "group": "Lab11",
+    "tag": "T1556"
+  },
+  {
+    "name": "Lab11-02.dll",
+    "desc": "AppInit 模块注册",
+    "sha": "",
+    "log": "",
+    "group": "Lab11",
+    "tag": "T1546.010"
+  },
+  {
+    "name": "Lab11-03.exe",
+    "desc": "索引服务关联 DLL 写入",
+    "sha": "",
+    "log": "",
+    "group": "Lab11",
+    "tag": "T1543.003"
+  },
+  {
+    "name": "Lab11-03.dll",
+    "desc": "索引服务写入记录文件",
+    "sha": "",
+    "log": "",
+    "group": "Lab11",
+    "tag": "T1056.001"
+  },
+  {
+    "name": "1-WannaCrypt0r.exe",
+    "desc": "实验一 PE 时间戳、节区与实验行为标记",
+    "sha": "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa",
+    "log": "WannaCrypt0r-sysmon.evtx",
+    "group": "真实样本",
+    "tag": "T1486"
+  },
+  {
+    "name": "2-hrtg.exe",
+    "desc": "实验一 PE 时间戳、节区与实验行为标记",
+    "sha": "e1764f7ada1025ab76bc1aedaf15388bccad85dc3a9bbdbf49ceb0a58c6c76c7",
+    "log": "hrtg.evtx",
+    "group": "真实样本",
+    "tag": "T1112"
+  },
+  {
+    "name": "3-BUG32.exe",
+    "desc": "实验一 PE 时间戳、节区与实验行为标记",
+    "sha": "817a695e53a1d6e24f2c701751b4d18468f20698f30fada420dfba6e21a09797",
+    "log": "3-BUG32-sysmon.evtx",
+    "group": "真实样本",
+    "tag": "T1112"
+  },
+  {
+    "name": "4-yhzll.exe",
+    "desc": "实验一 PE 时间戳、节区与实验行为标记",
+    "sha": "131b141acb1c4b1eb1b1654d7166feeef9dba521cee4216abd2d9ad48370797b",
+    "log": "4-yhzll-sysmon.evtx",
+    "group": "真实样本",
+    "tag": ""
+  },
+  {
+    "name": "5-BossDaMajor.exe",
+    "desc": "实验一 PE 时间戳、节区与实验行为标记",
+    "sha": "730a41a7656f606a22e9f0d68782612d6e00ab8cfe1260160b9e0b00bc2e442a",
+    "log": "5-BossDaMajor-sysmon.evtx",
+    "group": "真实样本",
+    "tag": "T1112"
+  },
+  {
+    "name": "R77.exe",
+    "desc": "R77 组件加载线索",
+    "sha": "",
+    "log": "",
+    "group": "扩展",
+    "tag": "T1014"
+  }
+]

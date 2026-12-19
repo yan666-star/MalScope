@@ -1,0 +1,16 @@
+title: 'LAB BossDaMajor SHA256 Execution'
+id: '000095e6-f50c-546d-a80b-58e8121e6e8b'
+status: 'experimental'
+description: 'Known BossDaMajor binary execution.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'process_creation'
+detection:
+    selection:
+        Hashes|contains: 'SHA256=730A41A7656F606A22E9F0D68782612D6E00AB8CFE1260160B9E0B00BC2E442A'
+    condition: 'selection'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

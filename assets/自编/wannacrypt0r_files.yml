@@ -1,0 +1,23 @@
+title: 'LAB WannaCrypt0r Encryption Artifacts'
+id: '67dc4152-b4ba-58ea-8514-15fcdac73cf4'
+status: 'experimental'
+description: 'WannaCrypt writer creates encrypted intermediates, ransom notes and decryptor files.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'file_event'
+detection:
+    writer:
+        Image|endswith: '\1-WannaCrypt0r.exe'
+    artifacts:
+        TargetFilename|endswith:
+            - '.WNCRYT'
+            - '\@Please_Read_Me@.txt'
+            - '\@WanaDecryptor@.exe'
+            - '\@WanaDecryptor@.exe.lnk'
+            - '\@WanaDecryptor@.bmp'
+    condition: 'writer and artifacts'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

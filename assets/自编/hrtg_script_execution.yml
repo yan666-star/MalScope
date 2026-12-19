@@ -1,0 +1,29 @@
+title: 'LAB hrtg Batch Script Launch'
+id: '3b6e8a91-5c47-4f0d-8a2b-71c9d5e4f206'
+status: 'experimental'
+description: 'cmd.exe with a batch file under System32 launched directly by the sample, the script stage that follows the wallpaper writes.'
+author: 'Lab experiment'
+date: '2026-11-09'
+logsource:
+    product: 'windows'
+    category: 'process_creation'
+detection:
+    selection:
+        ParentImage|endswith:
+            - '\2-hrtg.exe'
+            - '\hrtg.exe'
+        Image|endswith: '\cmd.exe'
+        CommandLine|contains:
+            - '.bat'
+            - '/c'
+    condition: 'selection'
+fields:
+    - 'UtcTime'
+    - 'ProcessGuid'
+    - 'Image'
+    - 'CommandLine'
+    - 'ParentImage'
+    - 'User'
+falsepositives:
+    - 'Maintenance batch files started by an identically named wrapper process'
+level: 'high'

@@ -1,0 +1,35 @@
+title: 'LAB hrtg Account Manipulation'
+id: '8f2c1d40-7a55-4c1e-9b62-2d4e93a6b7c1'
+status: 'experimental'
+description: 'net.exe run directly by the sample to lock the built-in administrator account and to create a new account placed in the local administrators group.'
+author: 'Lab experiment'
+date: '2026-11-09'
+logsource:
+    product: 'windows'
+    category: 'process_creation'
+detection:
+    account_lock_or_create:
+        ParentImage|endswith:
+            - '\2-hrtg.exe'
+            - '\hrtg.exe'
+        Image|endswith: '\net.exe'
+        CommandLine|contains: 'net user'
+    group_add:
+        ParentImage|endswith:
+            - '\2-hrtg.exe'
+            - '\hrtg.exe'
+        Image|endswith: '\net.exe'
+        CommandLine|contains: 'net localgroup'
+    condition: 'account_lock_or_create or group_add'
+fields:
+    - 'UtcTime'
+    - 'ProcessGuid'
+    - 'Image'
+    - 'CommandLine'
+    - 'ParentImage'
+    - 'ParentCommandLine'
+    - 'User'
+    - 'IntegrityLevel'
+falsepositives:
+    - 'Administrative scripting that manages local accounts from a same-named parent process'
+level: 'high'

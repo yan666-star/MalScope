@@ -1,0 +1,31 @@
+title: 'LAB BUG32 Staged Payload Files'
+id: '5aab2c75-fd35-5aec-9d1e-9b47c83bb6ce'
+status: 'experimental'
+description: 'BUG32 and Wscript create the named script, batch and executable resources.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'file_event'
+detection:
+    writer:
+        Image|endswith:
+            - '\3-BUG32.exe'
+            - '\wscript.exe'
+    artifact:
+        TargetFilename|contains: '\BUG32\'
+        TargetFilename|endswith:
+            - '\admin.vbs'
+            - '\jaq.vbs'
+            - '\runner.vbs'
+            - '\ad.exe'
+            - '\jsc.exe'
+            - '\kill.bat'
+            - '\nokill.bat'
+            - '\js.bat'
+            - '\whitescr.png'
+            - '\list.lnk'
+    condition: 'writer and artifact'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

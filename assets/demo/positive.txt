@@ -1,0 +1,1 @@
+MZ harmless text fixture for rule testing only. WinVMX32 VideoDriver vmx32to64.exe

@@ -1,0 +1,18 @@
+title: 'LAB WannaCrypt0r Wallpaper Change'
+id: '4d0beb5f-8d6c-5669-9c05-20462e484849'
+status: 'experimental'
+description: 'WannaCrypt changes desktop wallpaper to its decryptor bitmap.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'registry_set'
+detection:
+    selection:
+        Image|endswith: '\1-WannaCrypt0r.exe'
+        TargetObject|endswith: '\Control Panel\Desktop\Wallpaper'
+        Details|endswith: '\@WanaDecryptor@.bmp'
+    condition: 'selection'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

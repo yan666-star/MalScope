@@ -1,0 +1,18 @@
+title: 课程 · Lab03-01.exe · VideoDriver 启动项
+id: dded1c39-573b-569f-b3a9-ff96181742b3
+status: experimental
+description: VideoDriver 启动项
+author: MalScope Lab
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|endswith: \Run\VideoDriver
+    Details|contains: vmx32to64.exe
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1547.001

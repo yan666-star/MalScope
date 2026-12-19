@@ -1,0 +1,42 @@
+title: 'LAB hrtg Policy Lockdown'
+id: 'f03a7b26-1d58-4c93-a6e4-97b2e8d01c5f'
+status: 'experimental'
+description: 'Writes that disable Task Manager, command prompt, registry tools and shell functions, attributed to the sample.'
+author: 'Lab experiment'
+date: '2026-11-09'
+logsource:
+    product: 'windows'
+    service: 'sysmon'
+detection:
+    selection:
+        EventID:
+            - 12
+            - 13
+        Image|endswith:
+            - '\2-hrtg.exe'
+            - '\hrtg.exe'
+        TargetObject|endswith:
+            - '\Policies\System\DisableTaskMgr'
+            - '\Policies\System\DisableCMD'
+            - '\Policies\System\Disableregistrytools'
+            - '\Policies\Explorer\NoRun'
+            - '\Policies\Explorer\NoFind'
+            - '\Policies\Explorer\NoClose'
+            - '\Policies\Explorer\NoDrives'
+            - '\Policies\Explorer\NoViewOnDrive'
+            - '\Policies\Explorer\NoFolderOptions'
+            - '\Policies\Explorer\NoDesktop'
+            - '\Policies\Explorer\NoControlpanel'
+            - '\Policies\Explorer\NoRealMode'
+            - '\WinOldApp\Disabled'
+    condition: 'selection'
+fields:
+    - 'UtcTime'
+    - 'ProcessGuid'
+    - 'Image'
+    - 'EventType'
+    - 'TargetObject'
+    - 'Details'
+falsepositives:
+    - 'Group policy enforcement or hardening scripts that set the same restriction values'
+level: 'high'

@@ -1,0 +1,18 @@
+title: 课程 · Lab11-03.dll · 索引服务写入记录文件
+id: c607aea9-962b-547d-80ce-80bd6de54895
+status: experimental
+description: 索引服务写入记录文件
+author: MalScope Lab
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith: \kernel64x.dll
+    Image|endswith: \cisvc.exe
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1056.001

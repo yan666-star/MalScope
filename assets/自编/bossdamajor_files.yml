@@ -1,0 +1,32 @@
+title: 'LAB BossDaMajor MrsMajor Payload Files'
+id: '8e465e89-17ab-5680-95c4-947c38c5c953'
+status: 'experimental'
+description: 'BossDaMajor and its script create named MrsMajor resources and launchers.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'file_event'
+detection:
+    writer:
+        Image|endswith:
+            - '\5-BossDaMajor.exe'
+            - '\wscript.exe'
+    artifact:
+        TargetFilename|contains: '\mrsmajor\'
+        TargetFilename|endswith:
+            - '\CPUUsage.vbs'
+            - '\Launcher.vbs'
+            - '\mrsmajorlauncher.vbs'
+            - '\reStart.vbs'
+            - '\WinLogon.bat'
+            - '\MrsMjrGui.exe'
+            - '\MrsMjrGuiLauncher.bat'
+            - '\DreS_X.bat'
+            - '\f11.mp4'
+            - '\@Tile@@.jpg'
+            - '\SkullIco.ico'
+    condition: 'writer and artifact'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

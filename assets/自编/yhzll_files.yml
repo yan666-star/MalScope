@@ -1,0 +1,19 @@
+title: 'LAB yhzll Girlfriend Files'
+id: '1545002b-c764-5b6d-a928-ce4fc2fa8e9a'
+status: 'experimental'
+description: 'yhzll creates the observed Girlfriend text and image artifacts.'
+author: 'Lab experiment'
+date: '2026-11-06'
+logsource:
+    product: 'windows'
+    category: 'file_event'
+detection:
+    selection:
+        Image|endswith: '\4-yhzll.exe'
+        TargetFilename|endswith:
+            - '\Girlfriend.txt'
+            - '\原谅她.jpg'
+    condition: 'selection'
+level: 'high'
+falsepositives:
+    - 'Authorized reproduction of the selected operations'

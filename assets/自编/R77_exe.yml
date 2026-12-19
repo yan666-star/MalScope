@@ -1,0 +1,19 @@
+title: 课程 · R77.exe · R77 组件加载线索
+id: 41903716-831a-5e52-a356-e9b3075800bd
+status: experimental
+description: R77 组件加载线索
+author: MalScope Lab
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    ImageLoaded|endswith:
+    - \r77-x64.dll
+    - \r77-x86.dll
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1014

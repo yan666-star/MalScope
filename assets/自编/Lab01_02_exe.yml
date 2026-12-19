@@ -1,0 +1,18 @@
+title: 课程 · Lab01-02.exe · MalService 服务映像
+id: 78ae0d76-fa6a-5617-9b2b-07766fe3dc59
+status: experimental
+description: MalService 服务映像
+author: MalScope Lab
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|endswith: \Services\MalService\ImagePath
+    Details|contains: Lab01-02
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1543.003

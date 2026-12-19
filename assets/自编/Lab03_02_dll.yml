@@ -1,0 +1,18 @@
+title: 课程 · Lab03-02.dll · IPRIP 服务 DLL 注册
+id: eccb8c07-f6bf-5266-846d-a8a12ea24f15
+status: experimental
+description: IPRIP 服务 DLL 注册
+author: MalScope Lab
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|endswith: \Services\IPRIP\Parameters\ServiceDll
+    Details|contains: .dll
+  condition: selection
+level: medium
+falsepositives:
+- 实验复现、同名对象或同类系统活动，结合进程链核实
+tags:
+- attack.t1543.003
