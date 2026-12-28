@@ -1,0 +1,16 @@
+title: WanaDecryptor 特征文件或快捷方式写入
+id: a1a8f752-e17d-4025-a2c5-662f3297413e
+status: experimental
+author: MalScope Lab
+description: 依据文件创建记录中的特征文件名告警，无需预设写入进程名。来源归属仍需核验进程链。
+logsource: {product: windows, category: file_event}
+detection:
+    artifact:
+        TargetFilename|endswith:
+            - '\@WanaDecryptor@.exe'
+            - '\@WanaDecryptor@.exe.lnk'
+            - '\@WanaDecryptor@.bmp'
+    condition: artifact
+falsepositives:
+    - 教学演示、取证或备份还原时复制同名文件
+level: high

@@ -4,6 +4,7 @@ from PySide6.QtWidgets import (QWidget,QLabel,QPushButton,QHBoxLayout,QVBoxLayou
     QSplitter,QLineEdit)
 from PySide6.QtGui import QColor,QSyntaxHighlighter,QTextCharFormat,QFont
 import json
+import evidence
 from collections import Counter
 from core import CATALOG
 
@@ -13,12 +14,12 @@ from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QSizePolicy
 
 BUTTON_ICONS={
-    '新建扫描':'plus','文件 / 日志':'file','批量目录':'folder','CSV 清单':'upload','课程日志':'course',
+    '新建扫描':'plus','文件 / 日志':'file','目录':'folder','CSV 清单':'upload','课程日志':'course',
     '移除选中':'close','清空':'trash','开始分析':'play','取消':'stop','查看证据':'eye',
     '导出报告':'export','导入已有日志':'upload','导入规则文件':'upload','版本记录':'history','校验语法':'check',
     '保存新版本':'save','查看误报':'results','导出原始评测':'export','模拟移除选中规则':'close','重置':'refresh',
     '继续 / 重试失败项':'refresh','查看选中任务':'eye','选择文件或日志':'folder',
-    '导入五份课程日志':'upload','加载无害演示数据':'play','导入课程日志':'upload','选择文件':'folder',
+    '教材证据包':'upload','真实日志':'course','五份真实日志':'course','加载无害演示数据':'play','导入课程日志':'upload','选择文件':'folder',
     '从目录添加':'folder','查看历史':'history'
 }
 
@@ -231,7 +232,7 @@ def detail(parent,r,sources):
           label(f"{r['size']:,} B",'sub')]
     if log:
         info.extend([label(f"Sysmon 事件  {r.get('total',0):,} 条",'sub'),
-                     label(f"哈希确认进程  {len(r.get('anchors',{}))} 个",'sub')])
+                     label(f"命中事件  {r.get('matched_events','—')}",'sub')])
     info.append(None)
     if r.get('note'):
         info.append(label(r['note'],'caseAlert'))
@@ -248,7 +249,7 @@ def detail(parent,r,sources):
     if hits:
         overview=_rule_evidence(hits,sources,log)
     else:
-        summary=label('未能完成分析' if r['error'] else '没有匹配的规则','strong')
+        summary=label('未能完成分析' if r['error'] else '未触发告警规则','strong')
         message=label(r['error'] or ('请检查日志来源、采集范围及当前规则快照。' if log else '仍可查看文件结构与可见字符串。未命中不代表安全。'),'sub')
         message.setWordWrap(True)
         for item in (summary,message):
@@ -256,7 +257,16 @@ def detail(parent,r,sources):
         overview=col(None,summary,message,None,card=True)
     tabs.addTab(overview,'规则与证据')
     if log:
-        tabs.addTab(_timeline(hits),'行为时间线')
+        if r.get('identities') or r.get('missing_creations'):
+            tabs.addTab(_identities(r),'身份核验')
+            if not hits:
+                tabs.setCurrentIndex(1)
+        if r.get('observations'):
+            index=tabs.addTab(col(label('仅供核对实验环境与异常退出，不计入告警、检出率或误报率。','accent'),
+                                  _rule_evidence(r['observations'],sources,True)),'观察线索')
+            if not hits:
+                tabs.setCurrentIndex(index)
+        tabs.addTab(_timeline(hits),'告警时间线')
         tree=show_tree(r.get('tree',{}))
         tree.setAnimated(bool(motion))
         tabs.addTab(col(row(label(f"关联进程  {len(r.get('tree',{})):,} 个",'sub'),None,
@@ -307,7 +317,7 @@ def _rule_evidence(hits,sources,log):
     from PySide6.QtWidgets import QTextBrowser
     cols=['命中规则','次数','已关联'] if log else ['命中规则','位置预览']
     grid=table(cols,[0,74,82])
-    fill(grid,[[h['name'],f"{h['count']:,}",f"{sum(h.get('linked',{}).values()):,}"] if log
+    fill(grid,[[h['name'],f"{h['count']:,}",f"{sum(h.get('identified' if h.get('sample_ioc') else 'linked',{}).values()):,}"] if log
                else [h['name'],len(h['evidence'])] for h in hits])
     for i in range(len(hits)):
         for j in range(1,len(cols)):
@@ -353,15 +363,34 @@ def _evidence_html(hit,log):
     .soft{color:#64796f;font-size:13px}.mono{font-family:Consolas,"Microsoft YaHei UI";font-size:13px;color:#526c63}</style>''',
           f"<h3>{safe(hit['name'])}</h3>",f"<p>{safe(hit['desc'])}</p>" if str(hit['desc']) not in hit['name'] else '',
           f"<p class='soft'>{safe(hit['rule'])}</p>"]
+    if hit.get('author'):
+        html.append("<p><b>规则作者　</b>"+safe(hit['author'])+"</p>")
+    if hit.get('sigma_id'):
+        html.append("<p class='mono'>Sigma ID　"+safe(hit['sigma_id'])+"</p>")
     if hit.get('tags'):
         html.append("<p><b>ATT&amp;CK　"+safe('   '.join(hit['tags']))+"</b></p>")
     if log:
-        links='　'.join(f'{k} × {v:,}' for k,v in hit.get('linked',{}).items())
-        html.append('<h4>进程哈希关联</h4><p>'+safe(links or '暂无可核验的进程关联')+'</p>')
+        if hit.get('observation'):
+            html.append('<p><b>观察线索 · 不计入告警</b></p>')
+        if hit.get('sample_ioc'):
+            names='　'.join(f'{k} × {v:,}' for k,v in hit.get('identified',{}).items())
+            html.append('<h4>样本指纹告警 · SHA-256</h4><p>'+safe(names or '已命中已知哈希，课程归属待核验')+'</p>')
+        else:
+            links='　'.join(f'{k} × {v:,}' for k,v in hit.get('linked',{}).items())
+            html.append('<h4>进程哈希关联</h4><p>'+safe(links or '暂无可核验的进程关联')+'</p>')
+        if hit.get('hosted'):
+            hosts='　'.join(f'{k} × {v:,}' for k,v in hit['hosted'].items())
+            html.append('<h4>同宿主线索 · 待核验</h4><p>'+safe(hosts)+'</p>')
+        if hit.get('traces'):
+            html.append('<h4>进程追溯 · 从事件进程向上查找</h4>')
+            html.extend('<p class="mono">'+safe(t)+'</p>' for t in evidence.trace_lines(hit))
         html.append('<h4>事件摘录</h4><p class="soft">按日志顺序展示前 5 条，更多内容见事件字段。</p>')
         for e in hit['events'][:5]:
             html.append(f"<p><b>Event {safe(e['EventID'])}　#{safe(e.get('RecordID','—'))}</b>　{safe(e.get('UtcTime',''))}</p>")
-            data=[e[k] for k in ('Image','CommandLine','TargetFilename','TargetObject','Details','ImageLoaded','DestinationIp','QueryName') if k in e]
+            data=[e[k] for k in ('Image','ParentImage','CommandLine','TargetFilename','TargetObject','Details','ImageLoaded','DestinationIp','QueryName') if k in e]
+            data.extend(f"{k} = {e[k]}" for k in ('Signed','SignatureStatus') if k in e)
+            if hit.get('sample_ioc'):
+                data.append(e.get('Hashes',''))
             html.append('<p class="mono">'+'<br>'.join(safe(v) for v in data)+'</p>')
     else:
         for e in hit['evidence']:
@@ -372,13 +401,28 @@ def _evidence_html(hit,log):
     return ''.join(html)
 
 
+def _identities(r):
+    grid=table(['核验项目','记录与字段'],[195,0])
+    rows=[['会话编号',r.get('run_id') or '—'],['EVTX 与清单','SHA-256、事件数、样本路径一致' if r.get('manifest_case') else '未提供会话清单'],
+          ['清单退出码',evidence.exit_label(r)],['时间差超过 5 分钟',f"{r.get('clock_skew',0):,} 条"]]
+    for d in r.get('identities',[]):
+        rows.extend([['课程文件',d['case']],['创建或加载',f"Event {d['eid']}   #{d['record']}     {d['utc']} UTC"],
+                     ['样本路径',d['path']],['样本 SHA-256',d['sha']],['进程 / 宿主 GUID',d['guid']],
+                     ['进程创建 / 终止记录',f"#{d['start'] or '—'}    /    #{d['stop'] or '—'}"]])
+    rows.extend(['核验缺口',line] for line in evidence.gap_lines(r))
+    fill(grid,rows)
+    return col(label('身份按事件哈希核验。模块同宿主告警不能直接归因到 DLL。','accent'),grid,
+               label('时间差按 SystemTime 和 UtcTime 核对。记录号反映写入顺序，可能存在延迟。','sub'))
+
+
 def _timeline(hits):
     timeline=table(['时间 · UTC','ID','记录号','进程','对象或命令','规则'],[195,54,84,160,0,163])
     entries=[]
     for h in hits:
         for e in h['events']:
             target=next((e[k] for k in ['TargetFilename','TargetObject','CommandLine','QueryName','DestinationIp','ImageLoaded'] if k in e),'')
-            entries.append([e.get('UtcTime',''),e['EventID'],e.get('RecordID',''),e.get('Image',''),target,h['name']])
+            title=h['name']+(' · '+h['author'] if h.get('author') else '')
+            entries.append([e.get('UtcTime',''),e['EventID'],e.get('RecordID',''),e.get('Image',''),target,title])
     entries.sort(key=lambda x:x[0])
     fill(timeline,entries)
     index=[' '.join(map(str,v)).casefold() for v in entries]

@@ -10,130 +10,147 @@
   {
     "name": "Lab01-01.dll",
     "desc": "回环地址网络连接",
-    "sha": "",
+    "sha": "f50e42c8dfaab649bde0398867e930b86c2a599e8db83b8260393082268f2dba",
     "log": "",
     "group": "Lab01",
-    "tag": "T1071"
+    "tag": "T1071",
+    "session": "Lab01-01.evtx"
   },
   {
     "name": "Lab01-02.exe",
     "desc": "MalService 服务映像",
-    "sha": "",
+    "sha": "c876a332d7dd8da331cb8eee7ab7bf32752834d4b2b54eaa362674a2a48f64a6",
     "log": "",
     "group": "Lab01",
-    "tag": "T1543.003"
+    "tag": "T1543.003",
+    "session": "Lab01-02.evtx"
   },
   {
     "name": "Lab01-03.exe",
     "desc": "加壳残留与实验域名查询（待验证）",
-    "sha": "",
+    "sha": "7983a582939924c70e3da2da80fd3352ebc90de7b8c4c427d484ff4f050f0aec",
     "log": "",
     "group": "Lab01",
-    "tag": ""
+    "tag": "",
+    "session": "Lab01-03.evtx"
   },
   {
     "name": "Lab01-04.exe",
     "desc": "更新程序路径写入",
-    "sha": "",
+    "sha": "0fa1498340fca6c562cfa389ad3e93395f44c72fd128d7ba08579a69aaf3b126",
     "log": "",
     "group": "Lab01",
-    "tag": "T1105"
+    "tag": "T1105",
+    "session": "Lab01-04.evtx"
   },
   {
     "name": "Lab03-01.exe",
     "desc": "VideoDriver 启动项",
-    "sha": "",
+    "sha": "eb84360ca4e33b8bb60df47ab5ce962501ef3420bc7aab90655fd507d2ffcedd",
     "log": "",
     "group": "Lab03",
-    "tag": "T1547.001"
+    "tag": "T1547.001",
+    "session": "Lab03-01.evtx"
   },
   {
     "name": "Lab03-02.dll",
     "desc": "IPRIP 服务 DLL 注册",
-    "sha": "",
+    "sha": "5eced7367ed63354b4ed5c556e2363514293f614c2c2eb187273381b2ef5f0f9",
     "log": "",
     "group": "Lab03",
-    "tag": "T1543.003"
+    "tag": "T1543.003",
+    "session": "Lab03-02.evtx"
   },
   {
     "name": "Lab03-03.exe",
-    "desc": "服务宿主写入特征日志",
-    "sha": "",
+    "desc": "异常服务宿主启动或特征日志写入",
+    "sha": "ae8a1c7eb64c42ea2a04f97523ebf0844c27029eb040d910048b680f884b9dce",
     "log": "",
     "group": "Lab03",
-    "tag": "T1056.001"
+    "tag": "T1056.001",
+    "session": "Lab03-03.evtx"
   },
   {
     "name": "Lab03-04.exe",
     "desc": "命令解释器删除实验文件",
-    "sha": "",
+    "sha": "6ac06dfa543dca43327d55a61d0aaed25f3c90cce791e0555e3e306d47107859",
     "log": "",
     "group": "Lab03",
-    "tag": "T1070.004"
+    "tag": "T1070.004",
+    "session": "Lab03-04.evtx"
   },
   {
     "name": "Lab07-01.exe",
-    "desc": "MalService 注册及定时访问",
-    "sha": "",
+    "desc": "服务注册或实验域名重复查询",
+    "sha": "0c98769e42b364711c478226ef199bfbba90db80175eb1b8cd565aa694c09852",
     "log": "",
     "group": "Lab07",
-    "tag": "T1543.003"
+    "tag": "T1543.003",
+    "session": "Lab07-01.evtx",
+    "alias": "Lab07_01.exe"
   },
   {
     "name": "Lab07-02.exe",
     "desc": "浏览器访问实验域名",
-    "sha": "",
+    "sha": "bdf941defbc52b03de3485a5eb1c97e64f5ac0f54325e8cb668c994d3d8c9c90",
     "log": "",
     "group": "Lab07",
-    "tag": "T1559.001"
+    "tag": "T1559.001",
+    "session": "Lab07-02.evtx"
   },
   {
     "name": "Lab07-03.exe",
     "desc": "映射文件与替换库写入",
-    "sha": "",
+    "sha": "3475ce2e4aaa555e5bbd0338641dd411c51615437a854c2cb24b4ca2c048791a",
     "log": "",
     "group": "Lab07",
-    "tag": "T1574.001"
+    "tag": "T1574.001",
+    "session": "Lab07-03-exe.evtx"
   },
   {
     "name": "Lab07-03.dll",
     "desc": "仿冒库加载",
-    "sha": "",
+    "sha": "f50e42c8dfaab649bde0398867e930b86c2a599e8db83b8260393082268f2dba",
     "log": "",
     "group": "Lab07",
-    "tag": "T1574.001"
+    "tag": "T1574.001",
+    "session": "Lab07-03-dll.evtx"
   },
   {
     "name": "Lab11-01.exe",
     "desc": "GINA 注册表替换",
-    "sha": "",
+    "sha": "57d8d248a8741176348b5d12dcf29f34c8f48ede0ca13c30d12e5ba0384056d7",
     "log": "",
     "group": "Lab11",
-    "tag": "T1556"
+    "tag": "T1556",
+    "session": "Lab11-01.evtx"
   },
   {
     "name": "Lab11-02.dll",
     "desc": "AppInit 模块注册",
-    "sha": "",
+    "sha": "df899256c4a9fc0e550c62b84ab9cb8acd8d18683f0a41c98ba83f0487d4766e",
     "log": "",
     "group": "Lab11",
-    "tag": "T1546.010"
+    "tag": "T1546.010",
+    "session": "Lab11-02.evtx"
   },
   {
     "name": "Lab11-03.exe",
     "desc": "索引服务关联 DLL 写入",
-    "sha": "",
+    "sha": "bf023ff344efe2db0e0a963869368f0ef352764666bc368ad61b7a4c1d9f5975",
     "log": "",
     "group": "Lab11",
-    "tag": "T1543.003"
+    "tag": "T1543.003",
+    "session": "Lab11-03a.evtx"
   },
   {
     "name": "Lab11-03.dll",
     "desc": "索引服务写入记录文件",
-    "sha": "",
+    "sha": "f11fa868ac3dee1e5fbd985fe15ba6d34c7ec0abb47babe0d34a35514c49c86a",
     "log": "",
     "group": "Lab11",
-    "tag": "T1056.001"
+    "tag": "T1056.001",
+    "session": "Lab11-03b.evtx"
   },
   {
     "name": "1-WannaCrypt0r.exe",

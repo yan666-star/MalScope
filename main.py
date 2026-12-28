@@ -2,6 +2,7 @@ import sys
 import os
 from pathlib import Path
 import core
+import evidence
 
 if __name__=='__main__' and len(sys.argv)==3 and sys.argv[1]=='--worker':
     sys.exit(core.worker(int(sys.argv[2])))
@@ -133,13 +134,15 @@ class Window(QMainWindow):
             self.active.setFixedWidth(210 if narrow else 305)
             self.stats.horizontalHeader().setMinimumSectionSize(38)
             for grid,small,normal in [
-                (self.matrix,[71,156,83,91,98,82],[90,186,99,114,117,118]),
+                (self.matrix,[65,144,79,88,96,105,112],[78,163,90,98,103,111,128]),
+                (self.sessions,[139,109,123,91,115,104],[175,122,150,103,136,117]),
                 (self.stats,[66,42,42,42,42,84,84,84,84],[86,60,60,60,60,100,100,100,100]),
-                (self.out,[0,57,60,55,55,75,155,75],[0,65,70,65,65,90,215,75]),
+                (self.out,[0,57,60,55,55,75,206,70],[0,65,70,65,65,90,215,75]),
                 (self.queue,[165,65,65,165],[240,70,70,190])]:
                 for j,size in enumerate(small if narrow else normal):
                     if size:
                         grid.setColumnWidth(j,size)
+            self.matrix.setColumnHidden(7,narrow)
             self.gauge.setVisible(self.height()>=735)
             self.sprig.setVisible(not narrow and self.page.currentIndex()!=0)
             pad=16 if narrow or self.height()<740 else 26
@@ -200,7 +203,7 @@ class Window(QMainWindow):
         stack=QStackedLayout(self.hero)
         stack.setStackingMode(QStackedLayout.StackAll)
         self.landscape=Landscape()
-        actions=row(btn('选择文件或日志',self.add_files,True),btn('导入五份课程日志',self.add_logs),None)
+        actions=row(btn('选择文件或日志',self.add_files,True),btn('教材证据包',self.add_package),btn('五份真实日志',self.add_logs),None)
         hero_text=col(None,label('恶意代码检测与分析','heroTitle'),
                       label('YARA 文件检测     /     Sigma 行为日志分析','caption'),actions,None)
         hero_text.layout().setContentsMargins(28,1,10,1)
@@ -275,9 +278,9 @@ class Window(QMainWindow):
         self.progress.setValue(0)
         self.step=label('就绪','accent')
         self.queue.setAccessibleName('待分析文件和日志')
-        return col(col(row(btn('＋ 文件 / 日志',self.add_files),btn('批量目录',self.add_dir),btn('CSV 清单',self.add_csv),
-                           btn('课程日志',self.add_logs),None,label('新增标签'),self.sel_label),
-                       label('可以拖入文件和文件夹。双击条目调整标签或指定课程编号。压缩包不会解包。','sub'),card=True),
+        return col(col(row(btn('文件 / 日志',self.add_files),btn('目录',self.add_dir),btn('CSV 清单',self.add_csv),
+                           btn('教材证据包',self.add_package),btn('真实日志',self.add_logs),None,label('新增标签'),self.sel_label),
+                       label('教材 ZIP 请用「教材证据包」导入。拖入普通文件按原始字节扫描。双击可修改标签。','sub'),card=True),
                    row(section('分析队列'),self.qinfo,None,self.remove_button,self.clear_button),
                    self.queue,col(row(self.job_name,self.group,self.begin,self.stop),self.progress,self.step,card=True))
 
@@ -329,6 +332,20 @@ class Window(QMainWindow):
                 popup(self,e)
 
 
+    def add_package(self):
+        path=QFileDialog.getOpenFileName(self,'选择含 MalScope导入.csv 的教材包',
+                str(Path.home()/'Desktop'),'教材证据包 (*.zip)')[0]
+        if not path:
+            return
+        try:
+            items=core.read_package(path)
+            self.add(items)
+            if not self.job_name.text():
+                self.job_name.setText(f'教材回放 · {len(items)} 份 Sysmon 日志')
+            self.step.setText(f'已校验 {len(items)} 份日志文件。开始分析后将核验进程和模块身份。')
+        except Exception as e:
+            popup(self,'教材证据包导入失败，检查清单与日志。'+str(e))
+
     def add_logs(self):
         root=core.DEFAULT_LOG
         if not root.is_dir():
@@ -347,6 +364,9 @@ class Window(QMainWindow):
         new,ok=QInputDialog.getItem(self,'设置真值','根据已知来源选择标签',opts,opts.index(it['label']),False)
         if ok:
             it['label']=new
+            if it.get('manifest_case'):
+                self.render_queue()
+                return
             cases=['']+list(core.CATALOG)
             case,ok=QInputDialog.getItem(self,'指定课程编号','仅作清单关联，不作为命中证据',cases,cases.index(it['case']),False)
             if ok:
@@ -453,7 +473,7 @@ class Window(QMainWindow):
 
     def results(self):
         self.find=search('按文件、哈希、规则或课程编号检索',lambda:self.render_results())
-        self.filter=combo(['全部结果','命中','未命中','失败','误报','漏报','文件','日志'])
+        self.filter=combo(['全部结果','命中','未命中','失败','误报','漏报','文件','日志','样本指纹告警','进程链关联','同宿主待核验','仅会话命中'])
         self.filter.currentIndexChanged.connect(self.render_results)
         self.summary=label('','sub')
         self.quick={}
@@ -484,7 +504,10 @@ class Window(QMainWindow):
         for r in self.data:
             result='失败' if r['error'] else '命中' if r['hits'] else '未命中'
             verdict='误报' if result=='命中' and r['label']=='良性' else '漏报' if result=='未命中' and r['label']=='恶意' else ''
-            if mode not in ('全部结果',result,r['kind'],verdict):
+            if mode=='样本指纹告警':
+                if not any(h.get('sample_ioc') for h in r['hits']):
+                    continue
+            elif mode not in ('全部结果',result,r['kind'],verdict,evidence.relation(r) if r['kind']=='日志' else ''):
                 continue
             if q and q not in (' '.join([r['case'],r['name'],r['sha'],*[h['rule']+' '+h['name'] for h in r['hits']]])).lower():
                 continue
@@ -522,14 +545,14 @@ class Window(QMainWindow):
                 popup(self,e)
 
     def course(self):
-        self.matrix=table(['章节','课程文件','原始日志','自编 YARA','自编 Sigma','进程归属','关联线索'],[90,186,99,114,117,118,0])
+        self.matrix=table(['章节','课程文件','原始日志','自编 YARA','自编 Sigma','身份核验','告警归属','关联线索'],[78,163,90,98,103,111,128,0])
         self.matrix.cellDoubleClicked.connect(self.course_detail)
         self.chapter=combo(['全部章节','Lab01','Lab03','Lab07','Lab11','真实样本','扩展'])
         self.chapter.currentIndexChanged.connect(self.filter_course)
         self.missing=QCheckBox('仅缺日志')
         self.missing.toggled.connect(self.filter_course)
-        return col(row(self.chapter,self.missing,None,label('17 个教材文件   /   5 个真实样本   /   1 项扩展','sub'),btn('导入已有日志',self.add_logs,True)),
-                   self.matrix,label('双击检测列查看最新证据。原始日志按默认目录或历史导入情况展示。扩展项 R77 不计入课程完成度。','sub'))
+        return col(row(self.chapter,self.missing,None,label('17 个教材文件   /   5 个真实样本','sub'),btn('教材证据包',self.add_package,True),btn('真实日志',self.add_logs)),
+                   self.matrix,label('双击检测列查看最新证据。告警归属含该任务的公共规则。同宿主行为需单独复核。','sub'))
 
     def render_course(self):
         self.latest={}
@@ -555,10 +578,11 @@ class Window(QMainWindow):
                 return '失败' if r['error'] else '命中' if vote(r,'自编') else '未命中'
             log=self.latest.get((n,'日志'))
             state='已导入' if log and not log[0]['error'] else '已备' if x['log'] and (core.DEFAULT_LOG/x['log']).is_file() else '待补充'
-            link='—'
-            if log:
-                link='已核验' if any(h.get('linked',{}).get(n) for h in log[0]['hits'] if h['rule'].startswith('自编/')) else '待核验'
-            rows.append([x['group'],n,state,result('文件'),result('日志'),link,x['desc']])
+            identity=link='—'
+            if log and not log[0]['error']:
+                identity=evidence.identity_label(log[0])
+                link=evidence.relation(log[0])
+            rows.append([x['group'],n,state,result('文件'),result('日志'),identity,link,x['desc']])
         fill(self.matrix,rows)
         self.filter_course()
 
@@ -711,7 +735,7 @@ class Window(QMainWindow):
         self.stats.setFixedHeight(169)
         self.gauge=ScrollGauge()
         self.gauge.setToolTip('展示下表最后一行的数据，模拟移除规则时会同步更新')
-        self.cont=table(CONTRIB,[0,105,105,105,105])
+        self.cont=table(CONTRIB,[0,93,93,93,93,160])
         self.changes=table(['变化','对象','SHA-256','新增规则','移除规则'],[105,185,160,0,0])
         self.changes.prompt='请选择旧任务，对比同一批对象'
         self.cont.prompt='添加已标注的样本后，可查看各条规则的贡献'
@@ -724,7 +748,10 @@ class Window(QMainWindow):
         self.pairs=table(['课程文件','哈希核验日志','YARA','关联 Sigma','综合结果'],[0,180,130,155,130])
         self.pairs.prompt='需要同一任务中的课程文件和可核验的日志'
         self.pair_summary=label('','accent')
-        tabs.addTab(col(self.pair_summary,self.pairs,label('仅列出本任务内同时具备样本和哈希匹配进程的课程文件。按原始快照统计。','sub')),'静动态联查')
+        tabs.addTab(col(self.pair_summary,self.pairs,label('仅列出本任务内同时具备样本和哈希匹配进程或模块的课程文件。按原始快照统计。','sub')),'静动态联查')
+        self.sessions=table(SESSION_COLUMNS,[175,122,150,103,136,117,0])
+        self.sessions.prompt='选择含日志的任务查看身份核验与告警归属'
+        tabs.addTab(col(self.sessions,label('按原始快照展示。时差异常指两个 UTC 字段相差超过 5 分钟。同宿主线索需复核。','sub')),'会话核验')
         self.tech=table(['ATT&CK','对象数','规则数','相对频次','命中规则'],[140,85,85,210,0])
         tabs.addTab(col(self.tech,label('按当前评测单位统计带技术标签的命中。标签描述规则意图，实际行为请复核原始证据。','sub')),'技术分布')
         self.gauge_scope=label('','accent')
@@ -749,7 +776,7 @@ class Window(QMainWindow):
     def recalc(self,*args):
         kind=self.unit.currentText()
         stats,contrib,note=evaluate(self.data,kind,self.groups,self.off)
-        self.meta.setText(note)
+        self.meta.setText(note+('   ·   含开发集' if any(r.get('split')=='dev' and r['kind']==kind for r in self.data) else ''))
         self.sim_label.setText(f'模拟移除 {len(self.off)} 条规则    ·    不修改规则库')
         self.gauge.set_rows(stats)
         self.gauge_scope.setText(stats[-1][0]+'规则'+('  ·  模拟结果' if self.off else ''))
@@ -768,7 +795,7 @@ class Window(QMainWindow):
             if r['kind']==kind and not r['error']:
                 for hit in r['hits']:
                     for tag in hit['tags']:
-                        tags[tag].add(hit['rule'])
+                        tags[tag].add(credited(hit))
                         objects[tag].add(r['sha'])
         order=sorted(tags,key=lambda tag:-len(objects[tag]))
         fill(self.tech,[[t,len(objects[t]),len(tags[t]),'',', '.join(sorted(tags[t]))] for t in order])
@@ -809,12 +836,24 @@ class Window(QMainWindow):
     def refresh(self,select=None):
         self.history_data=core.jobs()
         self.cards[0].setText('22')
-        self.cards[1].setText(f'{sum(bool(x["log"]) and (core.DEFAULT_LOG/x["log"]).is_file() for x in COURSE)} / 5')
+        ready={x['name'] for x in COURSE if x['log'] and (core.DEFAULT_LOG/x['log']).is_file()}
+        with closing(core.db()) as db:
+            for job in self.history_data:
+                conf=unpack(job['config'])
+                for pos,it in enumerate(conf['items']):
+                    if it['kind']!='日志' or not it['case'] or it['case'] in ready:
+                        continue
+                    saved=db.execute('select data from results where job=? and pos=?',(job['id'],pos)).fetchone()
+                    if saved:
+                        r=unpack(saved[0])
+                        if not r['error'] and r['case']==it['case']:
+                            ready.add(it['case'])
+        self.cards[1].setText(f'{sum(x["name"] in ready for x in COURSE if x["log"])} / 5')
         self.cards[3].setText(str(len(self.history_data)))
-        self.location.setText('按学期目录统计原始日志，未计入检测结果' if core.DEFAULT_LOG.is_dir() else '尚未定位学期目录，可手动选择日志')
+        self.location.setText('按默认目录与历史成功回放统计，含未命中会话')
         for (bar,num),group in zip(self.bars,['Lab01','Lab03','Lab07','Lab11','真实样本']):
             items=[x for x in COURSE if x['group']==group]
-            n=sum(bool(x['log']) and (core.DEFAULT_LOG/x['log']).is_file() for x in items)
+            n=sum(x['name'] in ready for x in items)
             num.setText(f'{n} / {len(items)}')
             bar.setValue(int(n*100/len(items)))
         self.active.blockSignals(True)
@@ -839,6 +878,7 @@ class Window(QMainWindow):
         self.active.setToolTip(self.active.currentText().replace('<','＜'))
         self.data=core.records(self.task['id']) if self.task else []
         self.groups=unpack(self.task['config'])['groups'] if self.task else GROUPS
+        fill(self.sessions,[session_row(r) for r in self.data if r['kind']=='日志' and not r['error']])
         self.find.clear()
         self.filter.setCurrentIndex(0)
         self.render_results()

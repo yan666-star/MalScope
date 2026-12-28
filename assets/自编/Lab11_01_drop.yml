@@ -1,0 +1,16 @@
+title: 课程 · Lab11-01 · 用户目录写入 msgina32.dll
+id: 06202af9-6f44-4ec7-b89c-4b5bbd431cff
+status: experimental
+description: 补充文件创建证据，注册表行为由独立规则核对。
+author: MalScope Lab
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains: '\Users\'
+    TargetFilename|endswith: '\msgina32.dll'
+  condition: selection
+level: medium
+falsepositives:
+  - 教材复现实验或同类活动，需结合宿主和进程链复核

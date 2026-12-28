@@ -1,0 +1,16 @@
+title: 已知样本 · Lab07-03.exe · 进程创建
+id: 8b01f8f0-b8a8-48e9-8d83-f6a2682f5211
+status: experimental
+author: MalScope Lab
+description: Sysmon 记录的 SHA-256 与已知课程样本一致，确认进程创建。后续行为需另查事件。
+malscope_role: sample_ioc
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Hashes|contains: 'SHA256=3475CE2E4AAA555E5BBD0338641DD411C51615437A854C2CB24B4CA2C048791A'
+    condition: selection
+falsepositives:
+    - 授权教学或分析环境中出现相同样本
+level: high

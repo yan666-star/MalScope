@@ -1,0 +1,16 @@
+title: Rundll32 加载用户目录中的未签名 DLL
+id: 36a5a791-c0f5-4a35-b4bf-c036af01ea1a
+status: experimental
+author: MalScope Lab
+description: 仅核对模块加载环境。用户安装的软件也可能加载未签名组件，需另查宿主行为。
+malscope_role: observation
+logsource: {product: windows, category: image_load}
+detection:
+    module:
+        Image|endswith: '\rundll32.exe'
+        ImageLoaded|contains: '\Users\'
+        ImageLoaded|endswith: '.dll'
+        Signed: 'false'
+        SignatureStatus: 'Unavailable'
+    condition: module
+level: informational

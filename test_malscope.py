@@ -26,7 +26,37 @@ class Lab(unittest.TestCase):
     def test_compilation(self):
         self.assertEqual(len(core.COURSE),23)
         self.assertEqual(sum(len(core.validate(k,v)) for k,v in self.files.items() if core.is_yara(k)),219)
-        self.assertEqual(sum(not core.is_yara(k) for k in self.files),102)
+        self.assertEqual(sum(k.startswith('自编/') and not core.is_yara(k) for k in self.files),55)
+
+    def test_public_sigma_inventory(self):
+        paths=(core.ASSETS/'SigmaHQ-paths.txt').read_text('utf-8-sig').splitlines()
+        sources={k:v for k,v in self.files.items() if k.startswith('公共/') and not core.is_yara(k)}
+        self.assertEqual(len(sources),235)
+        self.assertCountEqual(sources.keys(),['公共/'+Path(p).name for p in paths])
+        docs=[se.yaml.safe_load(src) for src in sources.values()]
+        self.assertEqual(len({doc['id'] for doc in docs}),len(docs))
+        self.assertEqual(len({json.dumps([doc['logsource'],doc['detection']],sort_keys=True)
+                              for doc in docs}),len(docs))
+
+    def test_public_network_rule(self):
+        key='公共/net_connection_win_notepad.yml'
+        test=next(t for k,t,_ in self.eng.sigma[3] if k==key)
+        event={'Image':r'C:\Windows\System32\NOTEPAD.EXE','DestinationPort':'443'}
+        self.assertTrue(test(event))
+        self.assertFalse(test(dict(event,DestinationPort='9100')))
+        self.assertFalse(test(dict(event,Image=r'C:\Demo\other.exe')))
+        self.assertFalse(any(k==key for k,_,_ in self.eng.sigma[1]))
+        p=core.HOME/'public.jsonl'
+        p.write_text(json.dumps(dict(event,EventID=3,RecordID=123)))
+        result=self.eng.scan(core.infer(p),{})
+        hit=next(h for h in result['hits'] if h['rule']==key)
+        self.assertEqual(hit['author'],'EagleEye Team')
+        self.assertEqual(hit['sigma_id'],'e81528db-fc02-45e8-8e98-4e84aba1f10b')
+        for suffix in ('.html','.csv'):
+            out=p.with_suffix(suffix)
+            job=dict(name='public',created='',status='已完成',version='test')
+            ev.report(out,job,[result],['公共'])
+            self.assertIn(hit['author'],out.read_text('utf-8-sig'))
 
     def test_demo_and_export(self):
         items=[core.infer(f,label='恶意' if f.stem=='positive' else '良性') for f in (core.ASSETS/'demo').iterdir()]

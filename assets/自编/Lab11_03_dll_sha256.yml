@@ -1,0 +1,16 @@
+title: 已知样本 · Lab11-03.dll · 模块加载
+id: bb969a25-d495-4871-8b2c-a22726803056
+status: experimental
+author: MalScope Lab
+description: Sysmon 记录的 SHA-256 与已知课程样本一致，确认模块加载。后续行为需另查事件。
+malscope_role: sample_ioc
+logsource:
+    product: windows
+    category: image_load
+detection:
+    selection:
+        Hashes|contains: 'SHA256=F11FA868AC3DEE1E5FBD985FE15BA6D34C7EC0ABB47BABE0D34A35514C49C86A'
+    condition: selection
+falsepositives:
+    - 授权教学或分析环境中出现相同样本
+level: high

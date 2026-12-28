@@ -1,0 +1,16 @@
+title: 用户目录进程或 Rundll32 启动 Windows 错误报告
+id: 4f2bad12-a086-4486-ad04-aa9eb0ffb62b
+status: experimental
+author: MalScope Lab
+description: 仅提示核对退出码和应用程序错误日志。正常软件出错也会启动 WerFault。
+malscope_role: observation
+logsource: {product: windows, category: process_creation}
+detection:
+    reporter:
+        Image|endswith: '\WerFault.exe'
+    parent_app:
+        ParentImage|contains: '\Users\'
+    parent_host:
+        ParentImage|endswith: '\rundll32.exe'
+    condition: reporter and (parent_app or parent_host)
+level: informational

@@ -1,0 +1,18 @@
+title: 课程 · Lab11-02 · 模块宿主写入 spoolvxx32.dll
+id: a89244c9-c00a-4606-90cd-87284ea15a9a
+status: experimental
+description: 监测宿主进程向系统目录写入特征 DLL，不能直接归因于某个已加载模块。
+author: MalScope Lab
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    Image|endswith: '\rundll32.exe'
+    TargetFilename|endswith:
+      - '\SysWOW64\spoolvxx32.dll'
+      - '\System32\spoolvxx32.dll'
+  condition: selection
+level: medium
+falsepositives:
+  - 教材复现实验或同类活动，需结合宿主和进程链复核

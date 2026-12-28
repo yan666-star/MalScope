@@ -1,0 +1,37 @@
+title: 试验 · PowerShell 启动临时目录下改名的 Windows 工具
+id: 7d2af0f2-c18c-46da-bdaf-eb193048a526
+status: experimental
+description: 检查进程映像名称与版本资源中的原始文件名是否一致。仅作为调查线索，不能据此判定特定恶意家族。
+author: MalScope Lab
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES/blob/4ceed2f4706daf601c212a8f91c113dd85349a2c/Other/emotet/exec_emotet_sysmon_1.evtx
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  temp_child:
+    ParentImage|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+    Image|contains:
+      - '\AppData\Local\Temp\'
+      - '\Windows\Temp\'
+    Image|endswith: '.exe'
+  calc:
+    OriginalFileName: 'calc.exe'
+  calc_name:
+    Image|endswith: '\calc.exe'
+  notepad:
+    OriginalFileName: 'notepad.exe'
+  notepad_name:
+    Image|endswith: '\notepad.exe'
+  paint:
+    OriginalFileName: 'mspaint.exe'
+  paint_name:
+    Image|endswith: '\mspaint.exe'
+  condition: temp_child and ((calc and not calc_name) or (notepad and not notepad_name) or (paint and not paint_name))
+falsepositives:
+  - 自动化测试、软件兼容性验证或受控演练时复制并重命名的工具
+level: medium
+tags:
+  - attack.t1036.003

@@ -1,17 +1,16 @@
 title: 课程 · Lab01-03.exe · 实验域名查询
 id: 6c525640-2381-5683-bec6-a3c94dc4b556
 status: experimental
-description: 实验一记录了宽字符串 URL，查询行为尚需真实日志核实，可能与 Lab07-02 交叉
+description: 仅匹配该进程直接查询，浏览器发出的查询另作共享会话线索。
 author: MalScope Lab
 logsource:
   product: windows
   category: dns_query
 detection:
   selection:
-    QueryName|endswith: malwareanalysisbook.com
+    QueryName: ['malwareanalysisbook.com', '*.malwareanalysisbook.com']
     Image|endswith:
       - \Lab01-03.exe
-      - \iexplore.exe
   condition: selection
 level: medium
 falsepositives:

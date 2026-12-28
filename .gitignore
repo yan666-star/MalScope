@@ -8,3 +8,5 @@ dist/
 *.evtx
 *.spec
 SHA256SUMS.txt
+
+/良性评测集/

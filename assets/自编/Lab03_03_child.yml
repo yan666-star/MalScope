@@ -1,0 +1,21 @@
+title: 课程 · Lab03-03 · 用户目录程序启动无参数服务宿主
+id: 2f05412f-5a6d-42bd-a7b4-18cea26bf0ec
+status: experimental
+description: 检查用户目录父进程及无参数的系统服务宿主命令行，不能单凭此判定进程注入。
+author: MalScope Lab
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    ParentImage|contains: '\Users\'
+    Image|endswith: '\svchost.exe'
+    CommandLine:
+      - '"C:\Windows\system32\svchost.exe"'
+      - 'C:\Windows\system32\svchost.exe'
+      - '"C:\Windows\SysWOW64\svchost.exe"'
+      - 'C:\Windows\SysWOW64\svchost.exe'
+  condition: selection
+level: medium
+falsepositives:
+  - 教材复现实验或同类活动，需结合宿主和进程链复核

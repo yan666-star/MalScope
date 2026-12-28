@@ -2,12 +2,12 @@
 import sys
 import csv
 from pathlib import Path
-from core import ASSETS, COURSE, analyze, Engine
+from core import ASSETS, COURSE, analyze, Engine, targets_by_hash
 
 
 def verify(root):
     rules=Engine({'自编/'+p.name:p.read_text('utf-8-sig') for p in (ASSETS/'自编').glob('*.yml')})
-    targets={c['sha']:c['name'] for c in COURSE if c['sha']}
+    targets=targets_by_hash()
     with (root/'results_v2/detection-summary.csv').open(encoding='utf-8-sig') as f:
         table=list(csv.DictReader(f))
     for c in COURSE:

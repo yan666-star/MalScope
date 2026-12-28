@@ -337,10 +337,10 @@ class Marks(QStyledItemDelegate):
         'wait':('#866025','#f7edd6'),'rest':('#68776c','#ecefe9')
     }
     states={state:key for key,states in {
-        'ok':'已完成 已核验 已启用 新增检出 消除误报 已备 已导入 良性',
+        'ok':'进程已核验 模块已核验 进程链关联 已完成 已核验 已启用 新增检出 消除误报 已备 已导入 良性',
         'alert':'命中 失败 丢失检出 新增误报 恶意 有失败项 异常 误报 漏报',
-        'wait':'待补充 待核验 已取消 分析中 排队',
-        'rest':'待检 未命中 未知'}.items() for state in states.split()}
+        'wait':'仅会话命中 同宿主待核验 待补充 待核验 已取消 分析中 排队',
+        'rest':'无告警 待检 未命中 未知'}.items() for state in states.split()}
 
     def paint(self,painter,option,index):
         text=index.data()

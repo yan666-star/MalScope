@@ -1,0 +1,17 @@
+﻿文件名,类型,课程编号,标签,SHA-256,状态,自编命中,公共命中,耗时 (s),会话编号,数据划分,身份核验,身份记录号,命中事件,告警归属,清单退出码,时差异常数
+Lab01-01.evtx,日志,Lab01-01.dll,恶意,317dbea04d8e7f5c58d5151a74829c93944f04d9f72bb8430e4f4664b20a3a2a,模块已核验 · 无告警,,,0.0225,Lab01-01,dev,模块已核验,ID 7 #740365,0,无告警,0,0
+Lab01-02.evtx,日志,Lab01-02.exe,恶意,1a41795b07d13c33f00f843cc55d6ad2a229863c89cb5fce0b4f43dbd6a74a34,进程已核验 · 无告警,,,0.0183,Lab01-02,dev,进程已核验,ID 1 #824565,0,无告警,0,0
+Lab01-03.evtx,日志,Lab01-03.exe,恶意,40cb18a42c3579d0805440606627069cb931b1c401c5207d5d7266ef15905bec,进程已核验 · 仅会话命中,自编/Lab07_02_exe.yml,,0.031,Lab01-03,dev,进程已核验,ID 1 #825006,2,仅会话命中,0,37
+Lab01-04.evtx,日志,Lab01-04.exe,恶意,65f46a16ecb9751e64ebf789bfdad37f82d4b6c75e96d27eb1d462988e4cdf97,进程已核验 · 无告警,,,0.0115,Lab01-04,dev,进程已核验,ID 1 #825948,0,无告警,1,0
+Lab03-01.evtx,日志,Lab03-01.exe,恶意,dd6994463ff143616bc3145e5fd1c654a09ab9300497dce23fea011a7f83132c,进程已核验 · 无告警,,,0.0276,Lab03-01,dev,进程已核验,ID 1 #827709,0,无告警,0xC0000005,0
+Lab03-02.evtx,日志,Lab03-02.dll,恶意,0c5fab4575f01fd1bc2add335692ac8c1b8e40dd8ef651d1d0bb2884a2d7f8c3,模块已核验 · 无告警,,,0.0182,Lab03-02,dev,模块已核验,ID 7 #754779,0,无告警,0,0
+Lab03-03.evtx,日志,Lab03-03.exe,恶意,67eed2faa446cafab575664b1deb1869484761d19eb59ac13e01a6674728408c,进程已核验 · 进程链关联,自编/Lab03_03_child.yml,公共/proc_creation_win_svchost_execution_with_no_cli_flags.yml,0.0317,Lab03-03,dev,进程已核验,ID 1 #828244,1,进程链关联,0,0
+Lab03-04.evtx,日志,Lab03-04.exe,恶意,ef16f0bfee4596afaaafdbdaf73181ff4947c9ee3fb08d78444c40aea92a9f4b,进程已核验 · 进程链关联,自编/Lab03_04_exe.yml,,0.0298,Lab03-04,dev,进程已核验,ID 1 #756241,1,进程链关联,0,0
+Lab07-01.evtx,日志,Lab07-01.exe,恶意,91f86cb8f50d8fcda2c27810817dae7cef30dcfd52f2f5a8b4a15472ada84649,进程已核验 · 进程链关联,自编/Lab07_01_dns.yml,,0.6652,Lab07-01,dev,进程已核验,ID 1 #758504,22237,进程链关联,0xC000013A,22237
+Lab07-02.evtx,日志,Lab07-02.exe,恶意,4aca70e47a2758b3187ca97a5fcd3c24fe8a8522bc04af649c7dfb14bb343218,进程已核验 · 仅会话命中,自编/Lab07_02_exe.yml,,0.0493,Lab07-02,dev,进程已核验,ID 1 #787602,2,仅会话命中,0,32
+Lab07-03-dll.evtx,日志,Lab07-03.dll,恶意,882d6b577bcf51ab23667e1607a9e7e352163b22367410264d9b2e9ebc407b9b,模块已核验 · 无告警,,,0.0276,Lab07-03-dll,dev,模块已核验,ID 7 #788620,0,无告警,0,0
+Lab07-03-exe.evtx,日志,Lab07-03.exe,恶意,0f67ba7b80ab23dfce6b24e2672aa578e5fa5ed1f80c1675fef9e3815cb1d1a4,进程已核验 · 无告警,,,0.119,Lab07-03-exe,dev,进程已核验,ID 1 #789178,0,无告警,0,0
+Lab11-01.evtx,日志,Lab11-01.exe,恶意,e057f24f9b98b3b513125713ce472d4d3f662b5be72b8f96af1a9f7e42137ab1,进程已核验 · 进程链关联,"自编/Lab11_01_drop.yml, 自编/Lab11_01_exe.yml",,0.023,Lab11-01,dev,进程已核验,ID 1 #854398,2,进程链关联,0,0
+Lab11-02.evtx,日志,Lab11-02.dll,恶意,08b996c8e12879800364172f2854addac89decbe16cbbe00009bc027bc2ac18e,模块已核验 · 同宿主待核验,"自编/Lab11_02_dll.yml, 自编/Lab11_02_drop.yml",公共/registry_event_new_dll_added_to_appinit_dlls_registry_key.yml,0.0239,Lab11-02,dev,模块已核验,ID 7 #793777,2,同宿主待核验,0,0
+Lab11-03a.evtx,日志,Lab11-03.exe,恶意,3dde1f268c87d7f008835bdde532c5c14a6d1217ff55859b58eac77e621a4afc,进程已核验 · 进程链关联,自编/Lab11_03_exe.yml,,0.0203,Lab11-03a,dev,进程已核验,ID 1 #854860,1,进程链关联,0,0
+Lab11-03b.evtx,日志,Lab11-03.dll,恶意,38cadf5011be71c56f6ec63023ee79753ca20225fe3583f3e140eb543ae80177,模块已核验 · 无告警,,,0.0256,Lab11-03b,dev,模块已核验,ID 7 #794647,0,无告警,0,0

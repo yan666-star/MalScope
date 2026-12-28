@@ -3,6 +3,8 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from datetime import datetime
+from pathlib import PureWindowsPath
 
 import evtx
 import yaml
@@ -16,8 +18,9 @@ CATEGORIES = {
     'dns_query': [22], 'file_delete': [23,26], 'process_tampering': [25],
 }
 FIELDS = ('UtcTime Image ParentImage TargetFilename TargetObject Details CommandLine '
-          'ProcessGuid ParentProcessGuid ProcessId ParentProcessId Hashes ImageLoaded '
-          'DestinationIp DestinationPort QueryName User SourceImage TargetImage').split()
+          'ProcessGuid ParentProcessGuid ProcessId ParentProcessId Hashes ImageLoaded Signed SignatureStatus '
+          'SourceProcessGuid SourceProcessGUID '
+          'DestinationIp DestinationPort QueryName QueryStatus SystemTime User SourceImage TargetImage').split()
 
 
 def field_test(key, value):
@@ -121,7 +124,22 @@ def compile_sigma(source):
     det=doc['detection'].copy()
     expr=det.pop('condition')
     test=condition(expr,{k:selection(v) for k,v in det.items()})
+    role=doc.get('malscope_role','alert')
+    if role not in ('alert','observation','sample_ioc'):
+        raise ValueError('未知的 malscope_role')
+    if role=='sample_ioc':
+        # Keep a portable Sigma selector, but require a whole Sysmon hash token locally.
+        selector=det.get('selection')
+        token=selector.get('Hashes|contains') if isinstance(selector,dict) else None
+        if (ids not in ([1],[7]) or expr!='selection' or not isinstance(token,str)
+                or not re.fullmatch(r'SHA256=[0-9a-f]{64}',token,re.I)):
+            raise ValueError('样本指纹需要进程创建或模块加载，以及 selection 中的完整 SHA256')
+        match=test
+        expected=token[7:].lower()
+        test=lambda event: match(event) and event_sha256(event)==expected
     meta=dict(name=doc['title'],desc=doc.get('description',''),level=doc.get('level',''),
+              observation=role=='observation',sample_ioc=role=='sample_ioc',
+              author=str(doc.get('author') or ''),sigma_id=str(doc.get('id') or ''),
               tags=[str(t).upper().replace('ATTACK.','') for t in doc.get('tags',[]) if re.fullmatch(r'attack\.t[0-9.]+',str(t),re.I)])
     return ids,test,meta
 
@@ -134,7 +152,8 @@ def normalize(raw):
         d['EventID']=system['EventID']
         d['RecordID']=system.get('EventRecordID')
         d['Channel']=system.get('Channel','')
-        d.setdefault('UtcTime',system.get('TimeCreated',{}).get('#attributes',{}).get('SystemTime',''))
+        d['SystemTime']=system.get('TimeCreated',{}).get('#attributes',{}).get('SystemTime','')
+        d.setdefault('UtcTime',d['SystemTime'])
     if isinstance(d['EventID'],dict):
         d['EventID']=d['EventID']['#text']
     d['EventID']=int(d['EventID'])
@@ -154,6 +173,9 @@ def events(path):
             d={v.get('Name'):v.text for v in node.findall('./{*}EventData/{*}Data')}
             for key in ['EventID','Channel','EventRecordID']:
                 d[key]=node.findtext('./{*}System/{*}'+key)
+            time=node.find('./{*}System/{*}TimeCreated')
+            if time is not None:
+                d['SystemTime']=time.get('SystemTime','')
             d['RecordID']=d.pop('EventRecordID')
             yield normalize(d)
             node.clear()
@@ -166,13 +188,75 @@ def events(path):
         raise ValueError('需要 EVTX、XML 或 Sysmon JSONL')
 
 
+def event_sha256(d):
+    tokens=re.split(r'[,;\s]+',str(d.get('Hashes') or '').lower())
+    values=[t[7:] for t in tokens if t.startswith('sha256=')]
+    if len(values)==1 and re.fullmatch('[0-9a-f]{64}',values[0]):
+        return values[0]
+
+
+def identify(d,targets):
+    eid=d['EventID']
+    path=str(d.get('Image' if eid==1 else 'ImageLoaded') or '')
+    sha=event_sha256(d)
+    if sha:
+        names=targets.get(sha,())
+        if isinstance(names,str):
+            names=[names]
+        candidates=[n for n in names if n.lower().endswith('.dll')==(eid==7)]
+        if len(candidates)>1:
+            candidates=[n for n in candidates if n.lower()==PureWindowsPath(path).name.lower()]
+        if len(candidates)==1:
+            return dict(case=candidates[0],sha=sha,path=path,eid=eid,record=str(d.get('RecordID','')),
+                        utc=str(d.get('UtcTime','')),guid=process_guid(d.get('ProcessGuid')))
+
+
+def process_guid(value):
+    guid=str(value or '').strip().lower()
+    return '' if guid.strip('{}') in ('','-','0','00000000-0000-0000-0000-000000000000') else guid
+
+
+def trace_process(guid,processes,created,anchors,tree):
+    visited=set()
+    chain=[]
+    while guid:
+        if guid in visited:
+            return dict(chain=chain,reason='进程链循环')
+        if guid not in processes:
+            return dict(chain=chain,missing=guid,reason='父进程创建记录缺失' if chain else '进程创建记录缺失')
+        visited.add(guid)
+        if len(tree)<1200:
+            tree[guid]=processes[guid]
+        parent,image,_=processes[guid]
+        chain.append(f"{PureWindowsPath(image).name or '未知进程'} #{created[guid] or '—'}")
+        if guid in anchors:
+            return dict(chain=chain,anchor=anchors[guid],reason='创建哈希已核验')
+        guid=parent
+    return dict(chain=chain,reason='未追溯到课程进程哈希' if chain else '缺少有效进程 GUID')
+
+
+def clock_gap(d):
+    try:
+        # Both fields are UTC. Compare seconds without assuming the VM time zone.
+        a,b=(datetime.fromisoformat(str(d[k])[:19]) for k in ('SystemTime','UtcTime'))
+        return abs((a-b).total_seconds())>300
+    except (KeyError,ValueError,TypeError):
+        return False
+
+
 def analyze(path, rules, targets):
-    total=0
+    total=skew=matched=0
     counts=defaultdict(int)
     matches={}
+    observations={}
+    actors=defaultdict(int)
     processes={}
     anchors={}
     verified={}
+    identities=[]
+    modules=defaultdict(set)
+    terminated={}
+    created={}
     iocs=defaultdict(set)
     for d in events(path):
         if 'sysmon' not in str(d.get('Channel','sysmon' if path.suffix.lower()=='.jsonl' else '')).lower():
@@ -180,38 +264,83 @@ def analyze(path, rules, targets):
         total+=1
         eid=d['EventID']
         counts[eid]+=1
-        guid=str(d.get('ProcessGuid') or '').lower()
+        skew+=clock_gap(d)
+        guid=process_guid(d.get('ProcessGuid'))
+        if eid in (8,10):
+            guid=process_guid(d.get('SourceProcessGuid') or d.get('SourceProcessGUID')) or guid
         if eid==1 and guid:
-            processes[guid]=(str(d.get('ParentProcessGuid','')).lower(),str(d.get('Image','')),d.get('ProcessId'))
-            for sha in re.findall(r'SHA256=([0-9a-f]{64})',str(d.get('Hashes','')),re.I):
-                if sha.lower() in targets:
-                    anchors[guid]=targets[sha.lower()]
-                    verified[guid]=sha.lower()
+            processes[guid]=(process_guid(d.get('ParentProcessGuid')),str(d.get('Image','')),d.get('ProcessId'))
+            created[guid]=str(d.get('RecordID',''))
+        if eid==5 and guid:
+            terminated[guid]=str(d.get('RecordID',''))
+            modules.pop(guid,None)
+        identity=None
+        if eid in (1,7) and guid:
+            identity=identify(d,targets)
+            if identity:
+                identities.append(identity)
+                if eid==1:
+                    anchors[guid]=identity['case']
+                    verified[guid]=identity['sha']
+                elif guid not in terminated:
+                    modules[guid].add(identity['case'])
+                else:
+                    identity['late_load']=True
+        found=False
         for rid,test,meta in rules.get(eid,[])+rules.get(0,[]):
             if not test(d):
                 continue
-            rec=matches.setdefault(rid,dict(**meta,rule=rid,count=0,events=[],guids={},linked={}))
+            bucket=observations if meta.get('observation') else matches
+            rec=bucket.setdefault(rid,dict(**meta,rule=rid,count=0,events=[],guids={},linked={},hosted={}))
             rec['count']+=1
-            rec['guids'][guid]=rec['guids'].get(guid,0)+1
+            actor=rec['guids'].setdefault(guid,dict(count=0,record=str(d.get('RecordID',''))))
+            actor['count']+=1
+            if meta.get('sample_ioc'):
+                if identity:
+                    identified=rec.setdefault('identified',{})
+                    name=identity['case']
+                    identified[name]=identified.get(name,0)+1
+            else:
+                for name in modules.get(guid,()):
+                    rec['hosted'][name]=rec['hosted'].get(name,0)+1
             if len(rec['events'])<80:
                 rec['events'].append({k:str(d[k])[:1024] for k in ['EventID','RecordID']+FIELDS if d.get(k)!=None})
+            if bucket is observations:
+                continue
+            found=True
             for k in ('TargetFilename','TargetObject','DestinationIp','QueryName','ImageLoaded','Hashes'):
                 if d.get(k) and len(iocs[k])<100:
                     iocs[k].add(str(d[k])[:512])
+        if found:
+            matched+=1
+            actors[guid]+=1
     if not total:
         raise ValueError('未发现 Sysmon 事件，请检查输入日志源')
     tree={}
-    for rec in matches.values():
-        for guid,n in rec.pop('guids').items():
-            visited=set()
-            while guid and guid not in visited and guid in processes:
-                visited.add(guid)
-                if len(tree)<1200:
-                    tree[guid]=processes[guid]
-                if guid in anchors:
-                    name=anchors[guid]
-                    rec['linked'][name]=rec['linked'].get(name,0)+n
-                    break
-                guid=processes[guid][0]
+    for item in identities:
+        guid=item['guid']
+        item.update(start=created.get(guid,''),stop=terminated.get(guid,''))
+        if guid in processes and len(tree)<1200:
+            tree[guid]=processes[guid]
+    # Resolve after replay, when delayed creation records are available.
+    traces={}
+    gaps=defaultdict(int)
+    for rec in [*matches.values(),*observations.values()]:
+        sources=rec.pop('guids')
+        rec['traces']=[]
+        rec['trace_count']=len(sources)
+        for guid,actor in sources.items():
+            if guid not in traces:
+                traces[guid]=trace_process(guid,processes,created,anchors,tree)
+                if actors.get(guid) and 'missing' in traces[guid]:
+                    gaps[traces[guid]['missing']]+=actors[guid]
+            trace=traces[guid]
+            if 'anchor' in trace:
+                name=trace['anchor']
+                rec['linked'][name]=rec['linked'].get(name,0)+actor['count']
+            if len(rec['traces'])<8:
+                rec['traces'].append(dict(trace,**actor,guid=guid))
     return dict(total=total,counts=dict(counts),hits=list(matches.values()),tree=tree,
-                anchors=anchors,verified=verified,iocs={k:sorted(v) for k,v in iocs.items()})
+                observations=list(observations.values()),missing_creations=dict(gaps),
+                anchors=anchors,verified=verified,identities=identities,clock_skew=skew,
+                matched_events=matched,iocs={k:sorted(v) for k,v in iocs.items()})

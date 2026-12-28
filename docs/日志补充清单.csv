@@ -1,21 +1,21 @@
 ﻿课程编号,日志状态,建议文件名或已有文件,证据线索,备注
 Lab01-01.exe,待补充,Lab01-01.exe.evtx,仿冒系统库落地,
-Lab01-01.dll,待补充,Lab01-01.dll.evtx,回环地址网络连接,
-Lab01-02.exe,待补充,Lab01-02.exe.evtx,MalService 服务映像,
-Lab01-03.exe,待补充,Lab01-03.exe.evtx,加壳残留与实验域名查询（待验证）,
-Lab01-04.exe,待补充,Lab01-04.exe.evtx,更新程序路径写入,
-Lab03-01.exe,待补充,Lab03-01.exe.evtx,VideoDriver 启动项,
-Lab03-02.dll,待补充,Lab03-02.dll.evtx,IPRIP 服务 DLL 注册,
-Lab03-03.exe,待补充,Lab03-03.exe.evtx,服务宿主写入特征日志,
-Lab03-04.exe,待补充,Lab03-04.exe.evtx,命令解释器删除实验文件,
-Lab07-01.exe,待补充,Lab07-01.exe.evtx,MalService 注册及定时访问,
-Lab07-02.exe,待补充,Lab07-02.exe.evtx,浏览器访问实验域名,
-Lab07-03.exe,待补充,Lab07-03.exe.evtx,映射文件与替换库写入,
-Lab07-03.dll,待补充,Lab07-03.dll.evtx,仿冒库加载,
-Lab11-01.exe,待补充,Lab11-01.exe.evtx,GINA 注册表替换,
-Lab11-02.dll,待补充,Lab11-02.dll.evtx,AppInit 模块注册,
-Lab11-03.exe,待补充,Lab11-03.exe.evtx,索引服务关联 DLL 写入,
-Lab11-03.dll,待补充,Lab11-03.dll.evtx,索引服务写入记录文件,
+Lab01-01.dll,已核验,Lab01-01.evtx,回环地址网络连接,DLL 加载
+Lab01-02.exe,已核验,Lab01-02.evtx,MalService 服务映像,EXE 创建
+Lab01-03.exe,已核验,Lab01-03.evtx,加壳残留与实验域名查询（待验证）,EXE 创建
+Lab01-04.exe,已核验,Lab01-04.evtx,更新程序路径写入,EXE 创建
+Lab03-01.exe,已核验,Lab03-01.evtx,VideoDriver 启动项,EXE 创建
+Lab03-02.dll,已核验,Lab03-02.evtx,IPRIP 服务 DLL 注册,DLL 加载
+Lab03-03.exe,已核验,Lab03-03.evtx,异常服务宿主启动或特征日志写入,EXE 创建
+Lab03-04.exe,已核验,Lab03-04.evtx,命令解释器删除实验文件,EXE 创建
+Lab07-01.exe,已核验,Lab07-01.evtx,服务注册或实验域名重复查询,EXE 创建
+Lab07-02.exe,已核验,Lab07-02.evtx,浏览器访问实验域名,EXE 创建
+Lab07-03.exe,已核验,Lab07-03-exe.evtx,映射文件与替换库写入,EXE 创建
+Lab07-03.dll,已核验,Lab07-03-dll.evtx,仿冒库加载,DLL 加载
+Lab11-01.exe,已核验,Lab11-01.evtx,GINA 注册表替换,EXE 创建
+Lab11-02.dll,已核验,Lab11-02.evtx,AppInit 模块注册,DLL 加载
+Lab11-03.exe,已核验,Lab11-03a.evtx,索引服务关联 DLL 写入,EXE 创建
+Lab11-03.dll,已核验,Lab11-03b.evtx,索引服务写入记录文件,DLL 加载
 1-WannaCrypt0r.exe,已有,WannaCrypt0r-sysmon.evtx,实验一 PE 时间戳、节区与实验行为标记,缺少父进程创建事件及哈希
 2-hrtg.exe,已有,hrtg.evtx,实验一 PE 时间戳、节区与实验行为标记,
 3-BUG32.exe,已有,3-BUG32-sysmon.evtx,实验一 PE 时间戳、节区与实验行为标记,

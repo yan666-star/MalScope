@@ -1,0 +1,19 @@
+title: 课程 · Lab07-01 · 教材域名查询返回 9852
+id: a1677981-367f-424b-9303-f3dfb98e31e2
+status: experimental
+description: 匹配单次 DNS 记录，结合进程 GUID 和次数复核重复查询。不能证明连接成功或服务注册。
+author: MalScope Lab
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    QueryName: www.malwareanalysisbook.com
+    QueryStatus: 9852
+    EventID: 22
+  browser:
+    Image|endswith: '\iexplore.exe'
+  condition: selection and not browser
+level: medium
+falsepositives:
+  - 教材复现实验或同类活动，需结合宿主和进程链复核

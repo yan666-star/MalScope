@@ -1,14 +1,14 @@
-title: 课程 · Lab07-02.exe · 浏览器访问实验域名
+title: 课程 · Lab01-03 / Lab07-02 · 浏览器查询实验域名
 id: 730b2b44-9961-5cce-b342-8bfd655e7846
 status: experimental
-description: 浏览器访问实验域名
+description: 两份会话中均出现浏览器查询，需独立核验进程归属。
 author: MalScope Lab
 logsource:
   product: windows
   category: dns_query
 detection:
   selection:
-    QueryName|endswith: malwareanalysisbook.com
+    QueryName: ['malwareanalysisbook.com', '*.malwareanalysisbook.com']
     Image|endswith: \iexplore.exe
   condition: selection
 level: medium

@@ -13,6 +13,8 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 from contextlib import closing
+from functools import lru_cache
+import evidence
 import yara
 import pefile
 from sigma_engine import analyze,compile_sigma
@@ -23,7 +25,7 @@ COURSE=json.loads((ASSETS/'cases.json').read_text('utf8'))
 CATALOG={x['name']:x for x in COURSE}
 DEFAULT_LOG=Path.home()/'Desktop'/'恶意代码'/'sigma规则'
 GROUPS=('自编','公共')
-VERSION='1.1.0'
+VERSION='1.2.3'
 SUFFIXES=('.yar','.yara','.yml','.yaml')
 LOG_EXT=('.evtx','.xml','.jsonl')
 
@@ -93,9 +95,23 @@ def jobs():
         return list(c.execute('select * from jobs order by id desc'))
 
 
+@lru_cache(maxsize=256)
+def _sigma_credit(source):
+    meta=compile_sigma(source)[2]
+    return meta['author'],meta['sigma_id']
+
+
 def records(job):
     with closing(db()) as c:
-        return [unpack(r[0]) for r in c.execute('select data from results where job=? order by pos',(job,))]
+        rows=[unpack(r[0]) for r in c.execute('select data from results where job=? order by pos',(job,))]
+        # Historical jobs keep their original detection results and rule snapshots.
+        missing=[h for r in rows if r['kind']=='日志' for h in r['hits']
+                 if 'author' not in h and h['rule'].startswith('公共/')]
+        if missing:
+            sources=unpack(c.execute('select sources from versions join jobs on versions.id=jobs.version where jobs.id=?',(job,)).fetchone()[0])
+            for hit in missing:
+                hit['author'],hit['sigma_id']=_sigma_credit(sources[hit['rule']])
+        return rows
 
 
 def snapshot(version):
@@ -128,13 +144,29 @@ def status(job,state,seconds=0):
         c.commit()
 
 
+def targets_by_hash():
+    known=defaultdict(list)
+    for c in COURSE:
+        if c['sha']:
+            known[c['sha']].append(c['name'])
+    return dict(known)
+
+
+def read_package(path):
+    return evidence.read_package(path, HOME, CATALOG)
+
+
 def infer(path,kind=None,label='未知',case=''):
     path=Path(path).absolute()
     kind=kind or ('日志' if path.suffix.lower() in LOG_EXT else '文件')
     for c in COURSE:
-        candidates=[c['name'],c['name'][2:]] if c['sha'] else [c['name']]
+        candidates=[c['name'],c.get('alias','')]
+        if c['group']=='真实样本':
+            candidates.append(c['name'][2:])
         if kind=='日志':
-            candidates=[c['log'],Path(c['name']).stem+'.evtx',c['name']+'.evtx']
+            candidates=[c['log'],c.get('session',''),c['name']+'.evtx']
+            if sum(Path(v['name']).stem==Path(c['name']).stem for v in COURSE)==1:
+                candidates.append(Path(c['name']).stem+'.evtx')
             if c['name']=='2-hrtg.exe':
                 candidates+=['2-hrtg-sysmon.xml','2-hrtg-sysmon.evtx']
         if not case and path.name.lower() in [x.lower() for x in candidates]:
@@ -157,6 +189,12 @@ def read_csv(path):
                 if row.get(key):
                     item=infer(base/row[key],kind,label,case)
                     item.update(expected=row.get('sha256','').strip().lower(),run_id=row.get('run_id',''))
+                    item['split']=row.get('split','')
+                    if kind=='日志' and case and item['run_id']:
+                        manifest=Path(item['path']).with_suffix('.manifest.json')
+                        if manifest.is_file():
+                            item.update(evidence.manifest_fields(manifest.read_bytes(),case,item['expected'],
+                                                                 item['run_id'],CATALOG[case]))
                     items.append(item)
     return items
 
@@ -211,7 +249,8 @@ class Engine:
 
     def scan(self,it,targets):
         path=Path(it['path'])
-        r=dict(**it,name=path.name,hits=[],error='',sha='',size=0)
+        name=it['run_id']+'.evtx' if it.get('manifest_case') and it.get('log_sha') and path.name=='log-'+it['run_id']+'.evtx' else path.name
+        r=dict(**it,name=name,hits=[],error='',sha='',size=0)
         start=time.monotonic()
         try:
             r['size']=path.stat().st_size
@@ -225,17 +264,36 @@ class Engine:
                 expected=[it.get('expected'),CATALOG.get(it['case'],{}).get('sha')]
                 if any(x and x!=r['sha'] for x in expected):
                     raise ValueError('与清单或课程 SHA-256 不符，请复核')
-                if r['sha'] in targets:
-                    r['case']=targets[r['sha']]
+                names=targets.get(r['sha'],[])
+                if isinstance(names,str):
+                    names=[names]
+                if len(names)==1:
+                    r['case']=names[0]
+                elif names and r['case'] not in names:
+                    r['case']=''
+                    r['note']='同哈希多课程，需核对文件名'
                 r.update(self.static(data))
             else:
                 with path.open('rb') as f:
                     r['sha']=hashlib.file_digest(f,'sha256').hexdigest()
-                r.update(analyze(path,self.sigma,targets))
-                if len(set(r['anchors'].values()))==1 and not r['case']:
-                    r['case']=next(iter(r['anchors'].values()))
-                if r['case'] and r['case'] not in r['anchors'].values():
-                    r['note']='会话归属待核验'
+                if it.get('log_sha') and it['log_sha']!=r['sha']:
+                    raise ValueError('EVTX SHA-256 与会话清单不一致')
+                data=analyze(path,self.sigma,targets)
+                names={d['case'] for d in data['identities']}
+                if it.get('manifest_case'):
+                    if it['expected_count']!=data['total']:
+                        raise ValueError('Sysmon 事件总数与清单不一致')
+                    if it['manifest_case']!=it['case'] or not any(
+                            d['case']==it['case'] and d['sha']==it['expected']
+                            and d['path'].casefold()==it['sample_path'].casefold() for d in data['identities']):
+                        raise ValueError('缺少与会话清单中路径及 SHA-256 一致的创建或加载事件')
+                r.update(data)
+                if len(names)==1 and (not r['case'] or not it.get('run_id') and r['case'] not in names):
+                    r['case']=next(iter(names))
+                if r['case'] or any(h.get('sample_ioc') for h in r['hits']):
+                    r['note']=evidence.identity_label(r)+' · '+evidence.relation(r)
+                if r['observations']:
+                    r['note']=(r.get('note') or evidence.relation(r))+' · 有观察线索'
         except Exception as ex:
             r['error']=str(ex)[:500] or type(ex).__name__
         r['seconds']=round(time.monotonic()-start,4)
@@ -247,7 +305,7 @@ def run(job):
     conf=unpack(row['config'])
     engine=Engine(snapshot(row['version']))
     items=conf['items']
-    known={c['sha']:c['name'] for c in COURSE if c['sha']}
+    known=targets_by_hash()
     started=time.monotonic()
     status(job,'分析中')
     with closing(db()) as c:
@@ -268,7 +326,7 @@ def run(job):
                     save(pos,future.result())
         for r in done.values():
             if r['case'] and r['kind']=='文件' and not r['error']:
-                known[r['sha']]=r['case']
+                known.setdefault(r['sha'],[r['case']])
         for pos,it in pending:
             if it['kind']=='日志':
                 targets=known.copy()
