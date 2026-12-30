@@ -201,7 +201,7 @@ def detail(parent,r,sources):
     """)
     hits=r['hits']
     log=r['kind']=='日志'
-    engine='Sigma' if log else 'YARA'
+    engine='Sigma' if log else 'YARA + ClamAV' if r.get('clam') else 'YARA'
     seal=label('\n'.join(r['kind']),'caseSeal')
     seal.setFixedSize(36,58)
     seal.setAlignment(Qt.AlignCenter)
@@ -256,6 +256,13 @@ def detail(parent,r,sources):
             item.setAlignment(Qt.AlignCenter)
         overview=col(None,summary,message,None,card=True)
     tabs.addTab(overview,'规则与证据')
+    if r.get('clam'):
+        av=r['clam']
+        summary=table(['项目','结果'],[180,0])
+        fill(summary,[['判定',av['status']],['特征名',av['signature'] or '—'],['引擎版本',av['version']],
+                      ['官方病毒库',av['database']],['已加载特征',f"{av['count']:,}"],
+                      ['引擎扫描字节数',f"{av['scanned']:,}"],['异常信息',r['error'] or '—']])
+        tabs.addTab(col(summary,label('扫描量可包含解包和重复解析的内容，未命中不代表安全。','sub')),'ClamAV')
     if log:
         if r.get('identities') or r.get('missing_creations'):
             tabs.addTab(_identities(r),'身份核验')
@@ -315,10 +322,10 @@ def _page_motion(tabs):
 
 def _rule_evidence(hits,sources,log):
     from PySide6.QtWidgets import QTextBrowser
-    cols=['命中规则','次数','已关联'] if log else ['命中规则','位置预览']
+    cols=['命中规则','次数','已关联'] if log else ['命中规则','类型','位置预览']
     grid=table(cols,[0,74,82])
     fill(grid,[[h['name'],f"{h['count']:,}",f"{sum(h.get('identified' if h.get('sample_ioc') else 'linked',{}).values()):,}"] if log
-               else [h['name'],len(h['evidence'])] for h in hits])
+               else [h['name'],h.get('engine') or next((s for k,s in [('family','家族'),('cluster','样本簇'),('behavior','特征'),('indicator','指标')] if h.get(k)),'规则'),len(h['evidence'])] for h in hits])
     for i in range(len(hits)):
         for j in range(1,len(cols)):
             grid.item(i,j).setTextAlignment(Qt.AlignCenter)
@@ -338,7 +345,8 @@ def _rule_evidence(hits,sources,log):
         if i<0:
             return
         h=hits[i]
-        source.setPlainText(sources.get(h['rule'].split('#')[0],''))
+        source.setPlainText(h['desc']+'\n'+h['name']+'\n官方病毒库不包含可展示的 YARA 源码。'
+                            if h.get('engine')=='ClamAV' else sources.get(h['rule'].split('#')[0],''))
         if log:
             raw.setPlainText(json.dumps(h['events'],ensure_ascii=False,indent=2))
         sheet.setHtml(_evidence_html(h,log))
@@ -363,6 +371,9 @@ def _evidence_html(hit,log):
     .soft{color:#64796f;font-size:13px}.mono{font-family:Consolas,"Microsoft YaHei UI";font-size:13px;color:#526c63}</style>''',
           f"<h3>{safe(hit['name'])}</h3>",f"<p>{safe(hit['desc'])}</p>" if str(hit['desc']) not in hit['name'] else '',
           f"<p class='soft'>{safe(hit['rule'])}</p>"]
+    if hit.get('engine')=='ClamAV':
+        html.append('<p>来自 ClamAV 官方病毒库。压缩包告警可能来自内部成员，不能证明文件已运行。</p>')
+        return ''.join(html)
     if hit.get('author'):
         html.append("<p><b>规则作者　</b>"+safe(hit['author'])+"</p>")
     if hit.get('sigma_id'):
@@ -393,6 +404,12 @@ def _evidence_html(hit,log):
                 data.append(e.get('Hashes',''))
             html.append('<p class="mono">'+'<br>'.join(safe(v) for v in data)+'</p>')
     else:
+        for key,title in evidence.STATIC_FIELDS.items():
+            if hit.get(key):
+                html.append(f"<p><b>{title}　</b>{safe(hit[key])}</p>")
+        html.append('<p class="soft">静态特征不证明行为已发生。打包、导入表等辅助指标不能独立确认恶意性。</p>')
+        if hit.get('upstream'):
+            html.append('<p class="mono">'+safe(hit['upstream'])+'</p>')
         for e in hit['evidence']:
             html.append(f"<h4>{safe(e['id'])}　 ·　0x{e['offset']:08X}</h4><p>{safe(e['sample'])}</p>")
             html.append(f"<p class='mono'>{safe(e['hex'])}</p>")

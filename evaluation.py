@@ -66,11 +66,64 @@ def credited(hit):
     return hit['rule']+(' · '+hit['author'] if hit.get('author') else '')
 
 
+ENGINE_CLASSES=('仅 YARA 命中','仅 ClamAV 命中','双引擎命中','均未命中')
+
+
+def engine_class(r,off=()):
+    if not r.get('clam') or r['error']:
+        return ''
+    active=[h for h in r['hits'] if h['rule'] not in off]
+    av=any(h.get('engine')=='ClamAV' for h in active)
+    yara=any(h.get('engine')!='ClamAV' for h in active)
+    return ENGINE_CLASSES[2 if av and yara else 1 if av else 0 if yara else 3]
+
+
+def engine_counts(rows,off=()):
+    by_hash={r['sha']:engine_class(r,off) for r in rows if r.get('clam') and not r['error'] and r['sha']}
+    if not by_hash:
+        return []
+    counts=Counter(by_hash.values())
+    return [[name,counts[name],percent(counts[name],len(by_hash))] for name in ENGINE_CLASSES]
+
+
+def signature_counts(rows,off=()):
+    found=defaultdict(set)
+    for r in rows:
+        if not r.get('clam') or r['error'] or not r['sha']:
+            continue
+        for h in r['hits']:
+            if h.get('engine')=='ClamAV' and h['rule'] not in off:
+                found[h['name']].add(r['sha'])
+    return sorted([[k,len(v)] for k,v in found.items()],key=lambda x:(-x[1],x[0]))
+
+
+YARA_COLUMNS=['分类','名称','文件数','规则数','规则与作者']
+
+
+def yara_breakdown(rows,off=()):
+    objects=defaultdict(set)
+    rules=defaultdict(set)
+    for r in rows:
+        if r['kind']!='文件' or r['error'] or not r['sha']:
+            continue
+        for h in r['hits']:
+            if h['rule'] in off:
+                continue
+            for key,title in evidence.STATIC_FIELDS.items():
+                if h.get(key):
+                    pair=(title,h[key])
+                    objects[pair].add(r['sha'])
+                    rules[pair].add(credited(h))
+    order=sorted(objects,key=lambda pair:(-len(objects[pair]),pair))
+    return [[*k,len(objects[k]),len(rules[k]),'、'.join(sorted(rules[k]))] for k in order]
+
+
 CONTRIB=['规则','恶意命中','独有检出','良性误报','独有误报','规则作者']
 def evaluate(rows,kind,groups,off=()):
     samples,conflicts=usable(rows,kind)
     stats=[]
-    for g in list(groups)+(['联合'] if len(groups)>1 else []):
+    dual=kind=='文件' and any(r.get('clam') for r in rows)
+    for g in list(groups)+(['联合'] if len(groups)>1 or dual else []):
         c=Counter((s['label'],bool(vote(s,g,off))) for s in samples)
         tp,fp,tn,fn=c['恶意',True],c['良性',True],c['良性',False],c['恶意',False]
         stats.append([g,tp,fp,tn,fn,percent(tp,tp+fn),percent(fp,fp+tn),percent(tp,tp+fp),
@@ -85,6 +138,10 @@ def evaluate(rows,kind,groups,off=()):
                 contribution[n][i+1]+=1
     sub=[r for r in rows if r['kind']==kind]
     note=f'{kind}共 {len(sub)} 项    失败 {sum(bool(r["error"]) for r in sub)}    未知标签 {sum(r["label"]=="未知" for r in sub)}    冲突哈希 {conflicts}    去重后参评 {len(samples)}'
+    if kind=='文件':
+        weak={r['sha'] for r in sub if r['sha'] and evidence.indicator_only(r,off)}
+        if weak:
+            note+=f'    仅辅助指标 {len(weak)}（含未知标签）'
     if kind=='日志':
         only=sum(bool(active) and all(h.get('sample_ioc') for h in active)
                  for active in ([h for h in s['hits'] if h['rule'] not in off] for s in samples))
@@ -123,12 +180,14 @@ def session_row(r):
 
 
 def report(path,job,rows,groups):
-    columns=['文件名','类型','课程编号','标签','SHA-256','状态','自编命中','公共命中','耗时 (s)']
+    columns=['文件名','类型','课程编号','标签','SHA-256','状态','命中规则与作者','耗时 (s)',*evidence.STATIC_FIELDS.values(),'仅辅助指标',
+             '引擎对照','ClamAV 状态','ClamAV 特征名','ClamAV 版本','病毒库版本','特征数量']
     body=[]
     for r in rows:
+        av=r.get('clam',{})
         body.append([r['name'],r['kind'],r['case'],r['label'],r['sha'],r['error'] or r.get('note') or ('命中' if r['hits'] else '未命中'),
-                     *[', '.join(sorted(credited(h) for h in r['hits'] if h['rule'].startswith(g+'/')))
-                       if g in groups else '未启用' for g in ('自编','公共')],r['seconds']])
+                     ', '.join(sorted(credited(h) for h in r['hits'])),r['seconds'],*evidence.static_labels(r),
+                     '是' if evidence.indicator_only(r) else '',engine_class(r),*[av.get(k,'') for k in ('status','signature','version','database','count')]])
     path=Path(path)
     sessions=[r for r in rows if r['kind']=='日志' and not r['error']]
     if path.suffix.lower()=='.csv':
@@ -176,7 +235,19 @@ def report(path,job,rows,groups):
     for kind in ('文件','日志'):
         if any(r['kind']==kind for r in rows):
             stats,cont,note=evaluate(rows,kind,groups)
-            out+=['<h2>'+kind+'评测</h2>',note,table(METRICS,stats),'<h3>规则贡献</h3>',table(CONTRIB,cont)]
+            out+=['<h2>'+kind+'评测</h2>',note,table(METRICS,stats[-1:]),'<h3>规则贡献</h3>',table(CONTRIB,cont)]
+    if any(r['kind']=='文件' for r in rows):
+        compare=engine_counts(rows)
+        if compare:
+            out+=['<h3>YARA 与 ClamAV</h3><p>只统计双引擎完成的文件，按 SHA-256 去重，含未知标签。</p>',
+                  table(['引擎对照','文件数','占比'],compare)]
+            signatures=signature_counts(rows)
+            if signatures:
+                out+=['<h3>ClamAV 特征分布</h3>',table(['特征名','文件数'],signatures)]
+        out+=['<p>候选家族与样本簇来自静态匹配。行为特征不证明行为已经发生，辅助指标不能单独确认恶意性。</p>']
+        breakdown=yara_breakdown(rows)
+        if breakdown:
+            out+=['<h3>YARA 分类</h3>','<p>包含未知标签，按文件哈希去重，同一文件可属于多个分类。</p>',table(YARA_COLUMNS,breakdown)]
     if sessions:
         counts=Counter(evidence.relation(r) for r in sessions)
         summary='　'.join(f'{k} {v}' for k,v in counts.items())
@@ -201,9 +272,14 @@ def report(path,job,rows,groups):
         if gaps:
             out+=['<h3>核验缺口</h3>',table(['对象','待核对内容'],gaps)]
     if paired(rows):
-        out+=['<h2>静动态联查</h2>',table(['课程文件','哈希核验日志','YARA','关联 Sigma','综合结果'],paired(rows))]
-    out+=['<h2>任务明细</h2>',table(columns,body),'<h2>命中依据</h2>',table(['对象','规则','作者','次数','技战术标签','证据定位'],(
+        out+=['<h2>静动态联查</h2>',table(['课程文件','哈希核验日志','静态检测','关联 Sigma','综合结果'],paired(rows))]
+    out+=['<h2>任务明细</h2>',table(columns[:8],[row[:8] for row in body])]
+    if any(any(line[8:13]) for line in body):
+        out+=['<h3>YARA 标签</h3>',table(['文件名',*columns[8:13]],[[line[0],*line[8:13]] for line in body if any(line[8:13])])]
+    if any(r.get('clam') for r in rows):
+        out+=['<h3>ClamAV 明细</h3>',table(['文件名',*columns[13:]],[[line[0],*line[13:]] for line in body if any(line[13:])])]
+    out+=['<h2>命中依据</h2>',table(['对象','规则','作者','次数','技战术标签','证据定位'],(
         [r['name'],h['rule'],h.get('author',''),h['count'],', '.join(h['tags']),
-         ', '.join(e['id']+' @ '+hex(e['offset']) for e in h.get('evidence',[])) or ', '.join('Event '+e.get('EventID','')+' #'+e.get('RecordID','') for e in h.get('events',[])[:5]) or '结构或条件匹配']
+         ', '.join(e['id']+' @ '+hex(e['offset']) for e in h.get('evidence',[])) or ', '.join('Event '+e.get('EventID','')+' #'+e.get('RecordID','') for e in h.get('events',[])[:5]) or ('ClamAV 官方病毒特征' if h.get('engine')=='ClamAV' else '结构或条件匹配')]
         for r in rows for h in r['hits'])),'</html>']
     path.write_text(''.join(out),'utf8')

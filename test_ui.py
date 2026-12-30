@@ -44,6 +44,33 @@ def smoke():
     assert len(w.visible)==2
     w.quick['全部结果'].click()
     assert len(w.visible)==4
+    original=w.data
+    sample=next(r for r in original if r['kind']=='文件')
+    h=dict(rule='test#pack',name='pack',tags=[],indicator='打包特征',desc='test',evidence=[],count=1)
+    w.data=[dict(sample,hits=[h]),dict(sample,sha='second',hits=[h,dict(h,indicator='',cluster='样例簇')])]
+    w.filter.setCurrentText('仅辅助指标')
+    assert w.visible==w.data[:1]
+    w.unit.setCurrentText('文件')
+    w.recalc()
+    assert w.yara_table.rowCount()==2
+    i=next(i for i in range(2) if w.yara_table.item(i,0).text()=='样本簇')
+    w.show_yara_class(i,0)
+    assert w.visible==w.data[1:]
+    import clam_engine
+    scan=dict(status='命中',version='test',database='test',signature='Test.Demo',count=1,scanned=32)
+    clam_engine.attach(w.data[0],scan)
+    w.data[1]['clam']=dict(scan,signature='',status='未命中')
+    w.recalc()
+    assert w.av_table.rowCount()==1 and w.dual_table.rowCount()==4
+    w.show_engine_class(0,True)
+    assert w.visible==w.data[:1]
+    QTimer.singleShot(100,lambda:app.activeModalWidget().accept())
+    w.inspect()
+    w.show_engine_class(0)
+    assert w.visible==w.data[1:]
+    w.data=original
+    w.quick['全部结果'].click()
+    w.recalc()
     for i in range(4):
         w.out.selectRow(i)
         QTimer.singleShot(80,lambda:app.activeModalWidget().accept())

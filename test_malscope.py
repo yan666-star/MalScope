@@ -25,7 +25,7 @@ class Lab(unittest.TestCase):
 
     def test_compilation(self):
         self.assertEqual(len(core.COURSE),23)
-        self.assertEqual(sum(len(core.validate(k,v)) for k,v in self.files.items() if core.is_yara(k)),219)
+        self.assertEqual(sum(len(core.validate(k,v)) for k,v in self.files.items() if core.is_yara(k)),774)
         self.assertEqual(sum(k.startswith('自编/') and not core.is_yara(k) for k in self.files),55)
 
     def test_public_sigma_inventory(self):

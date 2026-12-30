@@ -1,0 +1,1953 @@
+{
+  "origins": {
+    "RL": {
+      "repo": "https://github.com/reversinglabs/reversinglabs-yara-rules",
+      "commit": "e0a0be54aa1e11ccfd6854e4f19e9476f328fd84",
+      "license": "MIT",
+      "notice": "RL-YARA-LICENSE.txt"
+    },
+    "SB": {
+      "repo": "https://github.com/Neo23x0/signature-base",
+      "commit": "1e703c529e2cad86c564aed3b973f7b5ffcdcc32",
+      "license": "DRL-1.1",
+      "notice": "SB-YARA-LICENSE.txt"
+    }
+  },
+  "files": {
+    "RL_ByteCode.MSIL.Backdoor.AgentRacoon.yara": {
+      "path": "yara/backdoor/ByteCode.MSIL.Backdoor.AgentRacoon.yara",
+      "sha256": "ad94587b8bd057e0063a58764454c0d446acb18ce5d375b4a96ba6e293f7b2e6",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Backdoor.AsyncRAT.yara": {
+      "path": "yara/backdoor/ByteCode.MSIL.Backdoor.AsyncRAT.yara",
+      "sha256": "e8f58a326ea72c929c1556a699fd348fb39b26df97111403a58598ad59ea0158",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Backdoor.LimeRAT.yara": {
+      "path": "yara/backdoor/ByteCode.MSIL.Backdoor.LimeRAT.yara",
+      "sha256": "4d60335497222846e00fc8a8e1260e43655a7fbf35bdcc2183f9253893564bbf",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Backdoor.Menorah.yara": {
+      "path": "yara/backdoor/ByteCode.MSIL.Backdoor.Menorah.yara",
+      "sha256": "98dfb256119e169f86b8761c8ae1cffa9dcb5474d7a3dc77c51420267e81a2cb",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Backdoor.NjRAT.yara": {
+      "path": "yara/backdoor/ByteCode.MSIL.Backdoor.NjRAT.yara",
+      "sha256": "3dc65ad7d050ad3f82340ec6e10be54adb5e02dfab50540423e9443090939a59",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Backdoor.OrcusRAT.yara": {
+      "path": "yara/backdoor/ByteCode.MSIL.Backdoor.OrcusRAT.yara",
+      "sha256": "0fe971291d8ed49bcc7180384d046d17c368cf1aa7c7217a74b27d5190e5353b",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Backdoor.ResolverRAT.yara": {
+      "path": "yara/backdoor/ByteCode.MSIL.Backdoor.ResolverRAT.yara",
+      "sha256": "4c45f9143bd07042ceeba93a853fb6d7949c1a64f148ff68344604fe6e011a05",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Backdoor.Veaty.yara": {
+      "path": "yara/backdoor/ByteCode.MSIL.Backdoor.Veaty.yara",
+      "sha256": "a7f5298ac29b341bbfa6fc22d3579bdf395c5744bb68d50dc9a289c7f8faa6b3",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Infostealer.GomorrahStealer.yara": {
+      "path": "yara/infostealer/ByteCode.MSIL.Infostealer.GomorrahStealer.yara",
+      "sha256": "d44ce257485dcf25e7da11364e41e7eb3aeedd91c49d2193c04eefc548fab181",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Apis.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Apis.yara",
+      "sha256": "bd3f9c6001a6a82defbc9ee06dd8cec933776845a5db405095fc07c0f019f31b",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.ChupaCabra.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.ChupaCabra.yara",
+      "sha256": "b984be6ac76e243d243bdce1becc883bf6118f5206615beca4ca525f392de4f0",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Cring.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Cring.yara",
+      "sha256": "151d19aca6ecbc913c3d10d6a5f0ffeb488ad5588f6b4867906dbc0ac0761775",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Dusk.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Dusk.yara",
+      "sha256": "e98078489c7381ed30aa7d720d744c5b47797207392ac02a1c280abb7abdd12f",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.EAF.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.EAF.yara",
+      "sha256": "d29fd25149f7c5fe5d8d93f4cf68f3368e60e4a716516ed292800e8cc50385f4",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Eternity.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Eternity.yara",
+      "sha256": "2acf8704a83cd60f844d44a11ca07155dce777692ca2f065ad0c7c4208673e58",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Fantom.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Fantom.yara",
+      "sha256": "ce63d044e4deb44d2c56735517d61b7ecf66008da635c6d06b8c79c84a39f84f",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.GhosTEncryptor.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.GhosTEncryptor.yara",
+      "sha256": "fa6f57aa5f846b711a20c0a47a52eaf33682ad650fb68c868878b00781c3842b",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Ghostbin.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Ghostbin.yara",
+      "sha256": "2d927ce92241c79f0c6a68359ec5152718f7d94b5e950b04f7f7c4ed94bbd837",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.GoodWill.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.GoodWill.yara",
+      "sha256": "bdb69e5881e82dc5bf1652f7c639d8bb7f7a366b740d5f1562ac967b2bc5cd55",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.HarpoonLocker.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.HarpoonLocker.yara",
+      "sha256": "28c2225547c583b71e652f4992145c025723afc29f16018a54d711cce9b644de",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Hog.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Hog.yara",
+      "sha256": "bf5f7f640e5db47118ef47f5eb60fec5101cabef2850ee41e8285ae303a5cbd3",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Invert.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Invert.yara",
+      "sha256": "bbda15406528d674b32d00d9b69b50a46eb64fef5f6f79f52fc63ecc78666399",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Janelle.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Janelle.yara",
+      "sha256": "91db7e1a8905848436286d6fc06bca787cb3cccb2dcf1628b5e1dae022c36037",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Khonsari.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Khonsari.yara",
+      "sha256": "e93cedc50d57838c97152ab4b3f9f210260b0a153df7ab52cca77d782f66a766",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.McBurglar.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.McBurglar.yara",
+      "sha256": "a73b3c9d443adbd6385b53ec00fed162c445148b18e3c5ac7c2d0e5e28ce4ac3",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Moisha.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Moisha.yara",
+      "sha256": "993416e171abd4a41620c8377d06e775f85cadf42a107c4d20cb476ac9188195",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Namaste.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Namaste.yara",
+      "sha256": "7b9c89deb84fbdd183d5df6be9e24be5b6a6091bb22e2a6afe5214c0a9ad53d7",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Oct.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Oct.yara",
+      "sha256": "15b3a06cbe1efd51d82cf416467e13d8c6d57643858ccbfc4ea1c34dfbdb048d",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Pacman.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Pacman.yara",
+      "sha256": "09b4a8723500d5e34fa8796bc5e98bc9afee5d9c8ba32dab8cc225986a822174",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.PoliceRecords.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.PoliceRecords.yara",
+      "sha256": "e6c4edf91488e0da57b0c1fbc67b74ea6f8c781b4b5e8d513fa33dece992eb5e",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Povlsomware.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Povlsomware.yara",
+      "sha256": "77a2ed413792d0e35ff1f704725c6eae7e425e4c09878b6a15c4b10a77508d8d",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Retis.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Retis.yara",
+      "sha256": "c454ff1ac45469c375173d4c2b7365c3604a957b42ebaf75e1e1b8e86b34a7c4",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.TaRRaK.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.TaRRaK.yara",
+      "sha256": "1e2748cfe772fe5f273535a07b19058ff0938f82aaee3213b02075e45e0ca139",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Thanos.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Thanos.yara",
+      "sha256": "639929aa672cead11cc6dbb98f8e7c5717eb0c73a8e8c2081757ba53e9ece1ca",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.TimeCrypt.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.TimeCrypt.yara",
+      "sha256": "23b8963b05132230f5beefb1963b87e59d1ecdbde656e5b506b2bc2852782899",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.TimeTime.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.TimeTime.yara",
+      "sha256": "2a69f5563bacc62a3d3dfb5f69d15d0a95abf1f323541d3b177560e0cf3253f8",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.Venom.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.Venom.yara",
+      "sha256": "94aa2cd071785a7a38837c2263876f795afa92cba7abcc4294455cfc8217a0bc",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.WildFire.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.WildFire.yara",
+      "sha256": "4cec769f9cbd8680d48728b8d658f91b117b047d6f886092db4049d6e34cc660",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.WormLocker.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.WormLocker.yara",
+      "sha256": "598832f1ed3dee3ebbc3088286e57f6b287d67fff8caa926db77a72de4fde306",
+      "rules": 1
+    },
+    "RL_ByteCode.MSIL.Ransomware.ZeroLocker.yara": {
+      "path": "yara/ransomware/ByteCode.MSIL.Ransomware.ZeroLocker.yara",
+      "sha256": "734ab1954b11242ccc594a95a10e58999db561302bc3731b108b23bcbfbf4237",
+      "rules": 1
+    },
+    "RL_Win32.Backdoor.Konni.yara": {
+      "path": "yara/backdoor/Win32.Backdoor.Konni.yara",
+      "sha256": "65d58c6c5932d9be2bc3379fd543c5e00ac49f126d5f2e64ffec2a5694211ceb",
+      "rules": 1
+    },
+    "RL_Win32.Downloader.dlMarlboro.yara": {
+      "path": "yara/downloader/Win32.Downloader.dlMarlboro.yara",
+      "sha256": "abb2f1e2cda49b2011815917d699e86a7d03fbffbcb27b9b1476583658774680",
+      "rules": 1
+    },
+    "RL_Win32.Exploit.CVE20200601.yara": {
+      "path": "yara/exploit/Win32.Exploit.CVE20200601.yara",
+      "sha256": "a12e28ef80cec5a1892f266051587aed747fb57973ddb4cbbc628b7484290e87",
+      "rules": 1
+    },
+    "RL_Win32.Infostealer.LumarStealer.yara": {
+      "path": "yara/infostealer/Win32.Infostealer.LumarStealer.yara",
+      "sha256": "7945d24a6578df97eb1cae81fa65eb8681cf164feeef9c7027f9ee3448195730",
+      "rules": 1
+    },
+    "RL_Win32.Infostealer.MultigrainPOS.yara": {
+      "path": "yara/infostealer/Win32.Infostealer.MultigrainPOS.yara",
+      "sha256": "aabfc6d3d99c4880f888d3a8a3d44c2eb5accc64abc42f1881262d791676f422",
+      "rules": 1
+    },
+    "RL_Win32.Infostealer.ProjectHookPOS.yara": {
+      "path": "yara/infostealer/Win32.Infostealer.ProjectHookPOS.yara",
+      "sha256": "e451d25414f4a4ae806b25622612ae3194d1adeb835c6724229bf8a5c9c8fe5b",
+      "rules": 1
+    },
+    "RL_Win32.Infostealer.StealC.yara": {
+      "path": "yara/infostealer/Win32.Infostealer.StealC.yara",
+      "sha256": "be63d6aecc38d123fb74fcc36a2ef15d647c41b2525c1f42d096bf73977bfa76",
+      "rules": 1
+    },
+    "RL_Win32.PUA.Domaiq.yara": {
+      "path": "yara/pua/Win32.PUA.Domaiq.yara",
+      "sha256": "b5a918c1d491842400c1f1c8c081f036df994a4ef2c39b9ded4bc9b4b9080476",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.5ss5c.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.5ss5c.yara",
+      "sha256": "43677d0b3162722a043f2cffea86890943de690d7e27ad44984e81ac8e6d83f9",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.ASN1Encoder.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.ASN1Encoder.yara",
+      "sha256": "b8f3d92f970457c6dde436b227506dda2c87bd1aba389135fd84a6e408540b28",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Acepy.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Acepy.yara",
+      "sha256": "41162df95eff134d30249ae6409bb69373562d091b5d5c3984d209ec49829fd3",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Afrodita.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Afrodita.yara",
+      "sha256": "77630893918bcaabfcb60999f882022b0ab0ce23f1b3a09a3e5ce3130a817baf",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Ako.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Ako.yara",
+      "sha256": "d1618b6cd6dd3432974fcabcb73afaa4801c1a2c39a458a931dabbb43be89d84",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Alcatraz.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Alcatraz.yara",
+      "sha256": "e936eef0f065f928e048d1cd3db43436cfa88754f090400d6ba5ffab5d20a00e",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.AnteFrigus.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.AnteFrigus.yara",
+      "sha256": "3f6386792796c590f4045d201a535869bb4cca3ba9fa80368bde21a4f714f625",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Archiveus.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Archiveus.yara",
+      "sha256": "701954a892c3d78927435615b20d228a47199ddb2aa8a525d15a821d4bee7350",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Armage.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Armage.yara",
+      "sha256": "99bec96bfd346fcfbd80934772c2c19b02d833ad8093ac7abd9d25c1e890d554",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Atlas.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Atlas.yara",
+      "sha256": "68704c116ae74d542e35575deb3619fa00b3b0c46f344a1e2b639e0dbd0c4ffe",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Avaddon.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Avaddon.yara",
+      "sha256": "f44411bb37595195e72ca4a4098427882147a5115c7d86cdf7c6fe98efdc8b9c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.AvosLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.AvosLocker.yara",
+      "sha256": "fba577be9c664712bda995f24f62f90261473499f3e707f8fa57e1bcb0ef08e2",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.BKRansomware.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.BKRansomware.yara",
+      "sha256": "bb9dc0bdbd6459496f557203c7f37f4cd50ca6945112d489f5639bcccce6beaa",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Babuk.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Babuk.yara",
+      "sha256": "f31fef8a0ec3d3857c900ed124d50bd7c4199d3909b76bb71b59b9b8f0ced05a",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.BadBlock.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.BadBlock.yara",
+      "sha256": "96657bf1c8086ec830a89705227153df31ea61c38ef6b1ba7b1def0b89dc6705",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Badbeeteam.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Badbeeteam.yara",
+      "sha256": "9418a2ee3930590a2660484b38d3d93ec72e8d06e3265193ec8580a49d0e14fd",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Balaclava.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Balaclava.yara",
+      "sha256": "59f1f96e8e4f75ef1ab6884869ab84c054ad214034fafb55f43ab7504b611ba8",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Bam2021.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Bam2021.yara",
+      "sha256": "1306dfa9c47d10d1a53ddaab2d1ab2aca3c1d99bbd516f9aced25a74c281a5c2",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.BananaCrypt.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.BananaCrypt.yara",
+      "sha256": "1ee3c5558dbdd9734d1baea0f903a8289d7ad5a9fac6efbd5d0b8918e9d202e0",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.BandarChor.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.BandarChor.yara",
+      "sha256": "7fae771a17dfe3bf96acc8e1a38575af7abbf92f4872c0eb68e3102b2ef12d23",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.BitCrypt.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.BitCrypt.yara",
+      "sha256": "34794f753f0817212e2181b9c966b8e98c7488acc4812dd5ad8076f173383320",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.BlackBasta.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.BlackBasta.yara",
+      "sha256": "4349d6e56f5bf8ec601b4822b078d93e164ac039583143c7febb20b3488dcd1f",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.BlackCat.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.BlackCat.yara",
+      "sha256": "06e7c925272803d4623a95d227b1c2bfaea2ead94ca2bf4e0fc514f00576d9f0",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.BlackMoon.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.BlackMoon.yara",
+      "sha256": "3d4fb62a9633b2c616c2adb1df50796584f9aad7186081248f79738437bc3fa2",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Blitzkrieg.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Blitzkrieg.yara",
+      "sha256": "ff6de2dccde94b8a974427189d9a765b35eb8485557a94d6e89bdf57f54aaa6c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.BlueLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.BlueLocker.yara",
+      "sha256": "f101820567c32f4fc28ba8ce845af98a6f86b4df541a45dda662bc200c243014",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.BrainCrypt.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.BrainCrypt.yara",
+      "sha256": "4110515769b1c23532d16cadde2904b651d140d7d8a0841ceb4ab3bc97868a99",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Buran.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Buran.yara",
+      "sha256": "d76bf907bf1c354c9065d11ebba7b8607a4b9a595cee5c285e679a80159a6146",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.ChiChi.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.ChiChi.yara",
+      "sha256": "4e7c782ff823aa5f495f895dd804586db2c72f6b8ad6ec19ff07b2876c7d402f",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Cicada3301.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Cicada3301.yara",
+      "sha256": "8200548f6142639d0ea2a511804c32b9d72e20b1e6fdff6161fc8a7e66338813",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Cincoo.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Cincoo.yara",
+      "sha256": "2a89edb0132e36a2cf631b3d24a3c07b93eb58e4bba579cf57a73d442cc14db7",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Clop.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Clop.yara",
+      "sha256": "86afc74661bd6cd57461fd8544dc93b61973845646240c48638ef22ea36fc631",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Conti.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Conti.yara",
+      "sha256": "0e15843153384f4dac9fc53101bcfa79fdc5d4cce1da3bffd738f2503aa9fb23",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Cryakl.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Cryakl.yara",
+      "sha256": "07cc00a7fa09bf7a27fc73cf0d36f4b8248ff8f7c3c369b5a15de08bc6af2ec8",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Crypmic.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Crypmic.yara",
+      "sha256": "dd7af9aa3a98bfe8a4878e2db35eb96c1a664a2c8569c376597e98b8f5d6d180",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Crypren.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Crypren.yara",
+      "sha256": "f7305037dcafd969e43faeac9bacfba65445c202ba7f7cdfdf9d00bc27ad51b3",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.CryptoBit.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.CryptoBit.yara",
+      "sha256": "83f56f4628f5760e7c7aa34f4ef33c58148254a7c0fb37450a027d18840e515d",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.CryptoFortress.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.CryptoFortress.yara",
+      "sha256": "f7fb3516bf4a04c13cf8dd80df7bc9c7a9954e05a6f0fcc88493d8bbf951fff0",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.CryptoJoker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.CryptoJoker.yara",
+      "sha256": "2a15380e8aa32ed0cccbb7527c84be01b49f51387f0c60f5f5d257f57d4ac4a6",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.CryptoLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.CryptoLocker.yara",
+      "sha256": "9948e64fee3955af7051e3d806970ebeda8137eb6f3485feab450594641ad0b3",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.CryptoWall.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.CryptoWall.yara",
+      "sha256": "0c8c155267832b3952f0c7562f7402775d9e328dd63a59de4311226238bf550b",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Crysis.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Crysis.yara",
+      "sha256": "07521e27a59c9e37ed9a3fedac7836ba1473797a4af30298bc223ddb8b9dcd56",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Cuba.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Cuba.yara",
+      "sha256": "086e6eb394c616973d93c4e718db480070679f5c946c006637881dba5f8a797d",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.CyberVolk.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.CyberVolk.yara",
+      "sha256": "c617dd2e5dc52eb1cf52a4c31e578c13468f1519488b54cc021ee184d08d215a",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.DMALocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.DMALocker.yara",
+      "sha256": "1765677e46f3dee72e380fa13b3e561ab63932aafdcfeab70edf93e23c33f52d",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.DMR.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.DMR.yara",
+      "sha256": "4dbdbf12eecabc5a92a7c1b7c39b0f905e82f0cbef223f8ff4496dd8b3d19c92",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.DarkSide.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.DarkSide.yara",
+      "sha256": "597154d17afab5d9b684dfbac62ba95c4afe38196dd9d87daf8295cfa11d97da",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.DearCry.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.DearCry.yara",
+      "sha256": "0cda5e9bf7bc4942dd21e14a3d403ee45e06f763efe5ea6e9dbbfa0fd1f5fe82",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Defray.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Defray.yara",
+      "sha256": "dec8b8bdb2bddde40cdcd2c2810652ec2eab4b64e1c59bdeb772bc5c0068126a",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Delphimorix.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Delphimorix.yara",
+      "sha256": "6b27bbc61d0f59cf82e0883c2536844ca04f04a4645d93798a0e03e9762b3bb4",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.DenizKizi.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.DenizKizi.yara",
+      "sha256": "59521553a1c80efb1b8a7afb87c44be7c595540533233d03a3ebe63cc9e3bfef",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.DesuCrypt.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.DesuCrypt.yara",
+      "sha256": "56067f404a401f6e6aedcee079ba27285c4c8552564e613a78055dc09ea62989",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Dharma.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Dharma.yara",
+      "sha256": "b7c0f1dc2beaeaa94c95b1034fc62722fb6928cdc4dc47c1e189b4550adfba92",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.DirtyDecrypt.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.DirtyDecrypt.yara",
+      "sha256": "ad3b6b0b178373fe213765766ae4ac470eaa0ff3ecda683e90669859aa1ba6db",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.District.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.District.yara",
+      "sha256": "01fb8daacd66588966bd4c3a38a967490adb04ad61ce627503205a6705e9d2f9",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.DogeCrypt.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.DogeCrypt.yara",
+      "sha256": "1563872736eb49cbe373b1dd415fcd33286cbc097866bd9496089696000c99a0",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Dragon.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Dragon.yara",
+      "sha256": "f8b6ef2b6eeedbaf50db71bc592bc48dc7838abcbb84bbb9399df2e672776a0b",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Dualshot.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Dualshot.yara",
+      "sha256": "56e02f75e6ffabd2cc825aa9c9f2e28101c9746e6382835be2db528b8090df52",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Elpaco.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Elpaco.yara",
+      "sha256": "6d9218ac3ee5facd66a77b1f65cc08d71a580de0116405749cf7d36ffaae709d",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Encoded01.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Encoded01.yara",
+      "sha256": "a3965a49fc8838f54ca8ad9f0e26a6df983523de7042528dd920d4cd9e693659",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Erica.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Erica.yara",
+      "sha256": "126ee781de918db8b1a8634bb79f1040697a97033748c740efd32d78a2982504",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.FCT.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.FCT.yara",
+      "sha256": "1102fb8e8ecdf51d7695cce3fe948b0920465f4c2a9cbe64bbd9ccab9fab7ad3",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.FLKR.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.FLKR.yara",
+      "sha256": "7b9468a5022f1c28ddf31e2af5d041dc2ce27ef135e45417c76638783fc9166c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.FarAttack.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.FarAttack.yara",
+      "sha256": "04c064ed3a2330fff86e927834e3b2002eac36b3fb980bb59baf0238c020d77c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.FenixLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.FenixLocker.yara",
+      "sha256": "de5fdf434bd57a14af0c28b8045457eb97eb8377dffbff7658e5bfef05f9c576",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Ferrlock.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Ferrlock.yara",
+      "sha256": "5cc2656d8b2a5d67177e706eeb3d56248a797d0991b97ef3c1db525a38259afb",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Flamingo.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Flamingo.yara",
+      "sha256": "8a33c3add541334a68f86fd200e2fbde2fe730c7a5c8dc40afc422aa05b57e79",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.FuxSocy.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.FuxSocy.yara",
+      "sha256": "fc3869e85e07262ebe5767f720943cfab33a0e81cd77afd79c64ea045d42a1e6",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.GPGQwerty.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.GPGQwerty.yara",
+      "sha256": "0b84c8ef295af94a7d4a945affeffbc08a64b9aa2f7095a20033bb42e07bcb0e",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.GandCrab.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.GandCrab.yara",
+      "sha256": "38e955afd3e8f1901c2b4bcdc1bdefeefabd779f1de978a09682dafbab6ccbe2",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.GarrantyDecrypt.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.GarrantyDecrypt.yara",
+      "sha256": "a5da107ab832ee80f90a7442bf14f5e2fbee09b9a6d0acc579a94218fede69fb",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Gibon.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Gibon.yara",
+      "sha256": "b9fdb5f7793066dbf292f2acd58b3ed8699901b722c6181cbebe853b53e2610f",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.GlobeImposter.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.GlobeImposter.yara",
+      "sha256": "61a1b12863b140f74ba16168b87ccd35882c22d3d9462f9cd50bc844a37d9d14",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Gomer.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Gomer.yara",
+      "sha256": "4a375e67f35d5fccf8aed9aa88e27b00ebb8eb38b1a6db7158b53d79a5eecf95",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Good.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Good.yara",
+      "sha256": "b8ae24534f968a5612db8b460764d603f80fb8b94d6bffd9e5c4e6a8c040bf66",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Gpcode.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Gpcode.yara",
+      "sha256": "21002580430341c1c087e55f65841d0dfed205759020772beb90e2aff205b432",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.GusCrypter.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.GusCrypter.yara",
+      "sha256": "c465060118a1b1149ac04a383d8a638631ad603ff30ab15fec3949ced15a9553",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.HDDCryptor.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.HDDCryptor.yara",
+      "sha256": "24815aa0ed3a6262548b32954970bcb1457c25de3993374858dcf9a879df7215",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.HDMR.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.HDMR.yara",
+      "sha256": "1fa789acb3505f712ac1d57b50c226bf1a451ccb6389544d28622e240a444f4f",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.HakunaMatata.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.HakunaMatata.yara",
+      "sha256": "378e0f201ec1b76f6cd14847b8465d4b6c35f6558f05afbfdbb66f14b3a2e57e",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Henry.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Henry.yara",
+      "sha256": "8f96b73df6c4c573055ab96fa9dd348ef5397a18fb28691950ec9f18df4cdca1",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.HentaiOniichan.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.HentaiOniichan.yara",
+      "sha256": "cbbc40eb26745eafa0acccb32019e3f3e1d4715b0a0c664532bc0472dea1bbf6",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Hermes.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Hermes.yara",
+      "sha256": "d805f264af00587e38c184f11e70b86396ce17f57ba4565fba65404da9c141c2",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Horsedeal.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Horsedeal.yara",
+      "sha256": "91a78a78e039acb2705e67b224560988658bd57d5865e57641b09991a6f71f52",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.HowAreYou.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.HowAreYou.yara",
+      "sha256": "6ee0ad81ffd153b138d0122e035d47f7d7d0848c0e153f6558d39edc59002949",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.HydraCrypt.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.HydraCrypt.yara",
+      "sha256": "a6bb41a3bd7be63ce869bec6eda74b251c71fb14dbfd7c45ba8ed080056393df",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.IFN643.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.IFN643.yara",
+      "sha256": "e251d6f57085201fbb0229716fc514510a60b048efc7dd87cdc746fcb85aaa1a",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.InfoDot.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.InfoDot.yara",
+      "sha256": "8c6cde557d5bdac46923d3b051cb03d8016bd2a514f373493e70020f090baf99",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.JSWorm.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.JSWorm.yara",
+      "sha256": "4e7f0940f55661de7248198a0b659c0233e0a9623f90982fd8077463303f2a4c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Jamper.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Jamper.yara",
+      "sha256": "514769cda1836c33d5a0e85c7a7624bf500cb61431e3a171bd1c6e58961cf005",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Jemd.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Jemd.yara",
+      "sha256": "8b60175dadb3118be762e2db5aea275deecc980eeaf3b5340e774b2c8f4792cb",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Jormungand.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Jormungand.yara",
+      "sha256": "5bbf7c03956115ea57b564a5930c294caf95b4c042cb5243dfd63904f47f00e8",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.JuicyLemon.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.JuicyLemon.yara",
+      "sha256": "2d8d392e801824485620efe8efff8314f67946747e6b46b793841eaa262126b3",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Kangaroo.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Kangaroo.yara",
+      "sha256": "c7827125b0f499b9aca211f9d5469742324daa92c1d509ff152e5c77c2606142",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.KawaiiLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.KawaiiLocker.yara",
+      "sha256": "d18067566e17a1d34943360a25e30f7d29f1a2d3c6846c97288adaea906b13ff",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.KillDisk.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.KillDisk.yara",
+      "sha256": "a8feca1d5e41f972275d0613ea9cded9d3d8c275b573c5a06f1baf5fb19018d5",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Knot.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Knot.yara",
+      "sha256": "c73790f969c5ce2b7e5aa1e2d55ab6119b47ed87630bf6bdf61d2096a411f692",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Kovter.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Kovter.yara",
+      "sha256": "091e64def014f0f2164304988acba3532df60b60d3dbb856fee9b148d852cab8",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Koxic.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Koxic.yara",
+      "sha256": "443cb9255f8d680b870fb7277f3d441d305f5d4d8fee61c215e810725f3a782f",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Kraken.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Kraken.yara",
+      "sha256": "2b86954403d9c596ba99f4ce83174cafda08496a0431e0323215be2b85c3b126",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Ladon.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Ladon.yara",
+      "sha256": "03273e45b8c26c5f33a1cc53f8d55a23f5ffceb8ce5319bb6e25450e7cf73d41",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.LeChiffre.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.LeChiffre.yara",
+      "sha256": "727b4a0ae0528d8aafd5b88918279648a02b69f54a78b5ee43b0e4ffcd17e930",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.LockBit.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.LockBit.yara",
+      "sha256": "fa3bb2a9cb674aacf2755152fee239bce0086094c7614756ac97b7f8586b4195",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Lolkek.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Lolkek.yara",
+      "sha256": "bf83df1d7fe0f61bcfc838cadef55725f376c23dfa12d345b24d54271f1cb3fd",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.LooCipher.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.LooCipher.yara",
+      "sha256": "ee883df614aac86019ac233d120dbca05625da227614110ec551ca1e95df28ab",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Lorenz.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Lorenz.yara",
+      "sha256": "54d885d10473853b5469b626c23bb66bea2337e275b0981f98425cf15b68b1c9",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.MRAC.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.MRAC.yara",
+      "sha256": "cc2847045b8333b23c989d5052b2fece06c6a4fd925410083dc6a233c1a2e57d",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.MZP.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.MZP.yara",
+      "sha256": "8885863fbd45ca6043146061d90cd1d78b660cf065faa4590486d5144990ae9b",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Mafia.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Mafia.yara",
+      "sha256": "585b9d13fe13d6864231d6ffeccd691d2c74a29c949ff92be9f4b5c1e5ac1e4f",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Magniber.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Magniber.yara",
+      "sha256": "aad72a405d640cde3d8f159364eda5c30f7e3fd32e244fd2ce4b76efbf6cd9c0",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Major.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Major.yara",
+      "sha256": "fc0819ffcbceb9e4deb9f068ffc6059e8f4c63d006454157de8bf7ed4d1e1aca",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Makop.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Makop.yara",
+      "sha256": "27dc72176ab51eebf7b59d2e14143a2801645ca80b503c87d0a31de94e7afbdd",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Maktub.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Maktub.yara",
+      "sha256": "621d1118b5a1846bbe0596400d26aca9f5e77e8e536e45cf4ee0769099317ab8",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Marlboro.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Marlboro.yara",
+      "sha256": "00b08230007eccc4f73486a9f814749060f0a72d7d3acf312a8c2c1980cbcc98",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.MarsJoke.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.MarsJoke.yara",
+      "sha256": "322666c31ecfccc6af7182f1bb8e98e78c57759c284f0c5d73f8a38d03293919",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Matsnu.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Matsnu.yara",
+      "sha256": "3918c07024df4c3b4d742ca1ead99d11219cdfd61ee5d226956b286be700012f",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.MedusaLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.MedusaLocker.yara",
+      "sha256": "0bba3493ef082aa31b4647dbefa742b41d460b674e929d37389833baffd9034e",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Meow.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Meow.yara",
+      "sha256": "ef1850d956224dc607114d374e41a8b406119f1f361bab9c5e48e112362a137c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Monalisa.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Monalisa.yara",
+      "sha256": "c54b54c20f927639f4cfd127f1588831d78fb6e0d2040e91c8b1a027b9937aed",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Montserrat.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Montserrat.yara",
+      "sha256": "7e72c04fe43388057e7494fc19cf02e142de5e0630f0f8faed9f9d89d7f498fd",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Motocos.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Motocos.yara",
+      "sha256": "8a411f3b4722cd4b5ad4b380521255c4f62516ec9cff65950056b8431120158e",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.MountLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.MountLocker.yara",
+      "sha256": "e48800a016392c3066261c006fb586943f7af68a7adf6320924d57872ff46520",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.NB65.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.NB65.yara",
+      "sha256": "a171935e76f8443caf2f52977f49b884f3ffce71c92c40bf29cad95d8f8959b2",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.NanoLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.NanoLocker.yara",
+      "sha256": "da4129c8ae5cad86eb335a9293d576ea9be031b30e608f60ff4a184dea568be2",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Nefilim.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Nefilim.yara",
+      "sha256": "42c36d3f57067b9502fbee747b600c1177d3dd6c2f49da4b2fae674b994f5d0b",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Nemty.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Nemty.yara",
+      "sha256": "9503bd91b199c20c7ddd07ad2fdbb15fcffddde4beb3c2217fc843cb294f13e4",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Networm.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Networm.yara",
+      "sha256": "08edd762cb72ef48c016a3fdfe611329cbd1d7cd6def5b82dc9003809376fb80",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.NotPetya.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.NotPetya.yara",
+      "sha256": "bbd0bb51b8c85fe6c1404bd7566c09dfa2b927762e7f5b2905442411bf987dab",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Oni.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Oni.yara",
+      "sha256": "c1c6549804a98dd3168b5d68d5397d71ec4c105967e162f2ef23da228c68a618",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.OphionLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.OphionLocker.yara",
+      "sha256": "de9d69d94a010ab5e04e0b09bfc1d0051d8f2101821a57383a14dde7337b332f",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Ouroboros.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Ouroboros.yara",
+      "sha256": "a920b7ac44cc0bba38a503bc2cef34cbc10162bc7b9f8effc9166c39a39df681",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Outsider.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Outsider.yara",
+      "sha256": "04c00fca8806f3896a13ac1b33970f9c6350f19f85c53db6e546d61b92d0d0f4",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.PXJ.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.PXJ.yara",
+      "sha256": "19c067cb74eb0e3dd1131b9558a35d7ad52465a2d4a36717e727f54327ab3487",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Paradise.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Paradise.yara",
+      "sha256": "250717a55d4d9ff1257602f87fa1d4abe2e559b86120e95f3a70f81c10efb567",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Pay2Key.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Pay2Key.yara",
+      "sha256": "2491683f883f6a454edfc9ba7c9a868d35e8f5c8ff9bab1992412145c30b4c09",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Petya.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Petya.yara",
+      "sha256": "2c0d52aef9fece41a9bfdd9118906d556d6960cc45f2e962d41f79c357597c05",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Plague17.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Plague17.yara",
+      "sha256": "2ec3900d7030512de566502250e897792433e40aa81be5050be49fde8a44e9ff",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.PrincessLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.PrincessLocker.yara",
+      "sha256": "285c23befe4427577d1614f48139ff84aff270de4d24b06bb3c72a99104fd1bf",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Prometey.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Prometey.yara",
+      "sha256": "71671461cd72c3625940bdef4c1a9b7997438ab2935498434931b5d90af2348c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.RagnarLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.RagnarLocker.yara",
+      "sha256": "83ec409a3fe453793cf1712689f1c33b85189c306c6a2263fc6a14f4c155cc82",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Ragnarok.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Ragnarok.yara",
+      "sha256": "0b67998234c0427e825e9a04cee3d1c35bb5509ca7d7831623bb3cec0d0c1dfd",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Ransoc.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Ransoc.yara",
+      "sha256": "2450e71fffbbde765120547af8b8f253c9353d7f72c9f23259c54013e8178a8d",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.RansomPlus.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.RansomPlus.yara",
+      "sha256": "dff425a5b4986402ec227cb3525349d8761e47373b2734773732df46ea55fef2",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Ransomexx.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Ransomexx.yara",
+      "sha256": "03e6b155692182ea3bf3d109f047ba62f64e7244ab0865df75a98885d37f22ad",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Redeemer.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Redeemer.yara",
+      "sha256": "127067061985572b22cbdbd3375330f7fc7827e675edee2598c99931db8808ec",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.RegretLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.RegretLocker.yara",
+      "sha256": "4d38accef37bb86949788a9c731f02ea7bc47d7f67edff172f3ce8fd0436fd70",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.RetMyData.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.RetMyData.yara",
+      "sha256": "b885b29f1cf421254b5920eda799a13af6b243c16c578a98e0515674852adf64",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Reveton.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Reveton.yara",
+      "sha256": "06d73fd5e6f1dfabfa43e2bbe7619910b2773026d265c8d49bbe1f5517e1c364",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Revil.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Revil.yara",
+      "sha256": "9a8b3326e6aa24d3ce283fed6d4a94dc5b2a8793d9def0db96b333424e6a6629",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Rokku.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Rokku.yara",
+      "sha256": "23b51b21494683b778526eebe57e7f845442006ea6168bdf40b49601df81c36a",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Ryuk.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Ryuk.yara",
+      "sha256": "124f5172e1203d0ad622cc6a7f8dcfd52244dcf79c33727305cc13879dcd448c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Sage.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Sage.yara",
+      "sha256": "e85f0695badbcce8d4e04c326afe22124af8fafd746869b441706b1d212471f2",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Sanwai.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Sanwai.yara",
+      "sha256": "98dfe144afaa457de526761b38a5ef4ce33fb783cd3fdd14241af27dde27db83",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Sarbloh.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Sarbloh.yara",
+      "sha256": "8ce0fb29a149aaf5abd5447277d5b2a354e3bd9224b914a3f34c213ca3151312",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Satan.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Satan.yara",
+      "sha256": "a36395bab4d86665926e1185191dd5641891c32730c273b5b548bfeb5b19b319",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Satana.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Satana.yara",
+      "sha256": "573b27c5bc52609178509b3ae8ecf65c8e7d2109aa8f2b60d071daaf7cbb3299",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Saturn.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Saturn.yara",
+      "sha256": "211e8100fcbe7d669133b94c159da665f96b52de4dc5dd3a7d23a46592f42e1c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Sepsis.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Sepsis.yara",
+      "sha256": "00db227cb98ff6afaaf2b05ba34f38c14916bd6c5c4b0b47582f40fd2a4e7077",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Serpent.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Serpent.yara",
+      "sha256": "8f7e4b1ffbebddc25af8647e7f8513052a80575574f1ba093f6868490610bf01",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.SevenSevenSeven.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.SevenSevenSeven.yara",
+      "sha256": "0468511bca819fb8a613e1cfa8575f5067286205cb405392206345373d9c254c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.ShadowCryptor.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.ShadowCryptor.yara",
+      "sha256": "721496e363ae017f2f07e132191d148e390742600965dda915476b6dd419551a",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Sherminator.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Sherminator.yara",
+      "sha256": "cf6c06da825dfe4488544ec35f551b30b9b8e6a7a029d1b16c272559ae2f6ec1",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Sifrelendi.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Sifrelendi.yara",
+      "sha256": "02993db2893120d39f43cccb01f94aa62a8e410b0a7d1d9f56a3b22ec4c0769c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Sifreli.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Sifreli.yara",
+      "sha256": "f29cf0004c3ed1a5173f26b3846fa6f0a3a12355af9710e667760806c5b0eece",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Sigrun.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Sigrun.yara",
+      "sha256": "07239a0b0ef684bda66a5a7950c6711fda472f15f2180eb704d0ac815a146958",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Skystars.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Skystars.yara",
+      "sha256": "c5eb5a4beee43b4c430d6155d0efb3fe52686f0d18394687a4d935bf86274882",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Spora.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Spora.yara",
+      "sha256": "9ab54155d89b04d66c25b7d24e25845bfbe9318828984244612cb3935a385016",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.TBLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.TBLocker.yara",
+      "sha256": "652dc9f84c5088f235e92bc25e1ec9c040970e9488101b33b3574b4f7bcb149d",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.TargetCompany.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.TargetCompany.yara",
+      "sha256": "bfe8f7349dde83ef7285309a618405d57c61883525e03764c8aae9eafd233a01",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.TechandStrat.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.TechandStrat.yara",
+      "sha256": "20cc72be751bfdbf3c6508bce0f46887b8a92db1ee85399457c3183be9209840",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.TeleCrypt.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.TeleCrypt.yara",
+      "sha256": "f49ad51c679697f2feecdbc9c7f76b652d5a5ceaa36d2033a016a28b7453ff0c",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Termite.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Termite.yara",
+      "sha256": "54ae05c9a891066dbf1648ee65c7281039665d596e3c250de329d41dfe91e30b",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Teslacrypt.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Teslacrypt.yara",
+      "sha256": "35825eada4b933c0659ad592cc0449006c5685014f70b9588adb20f42cf238ec",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Teslarvng.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Teslarvng.yara",
+      "sha256": "99d4c64e0b3dd906dd026e0b82ae67b01bdec321261892a90289dcba4f4207d9",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Thanatos.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Thanatos.yara",
+      "sha256": "640ae2ee013243e1571739b7e945b0094fde1d8f273a991208367290e5d1bd70",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.TorrentLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.TorrentLocker.yara",
+      "sha256": "6448a8890f4f5446ffeaf2f771441089c60b6bd07c77150bc364c8afe95ec0c7",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.VHDLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.VHDLocker.yara",
+      "sha256": "5ea869a4da0c2600709cb4e6833799277cb211abecaa7e6d88b5d84e6ae6a2fd",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.VanHelsing.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.VanHelsing.yara",
+      "sha256": "0b7f1475cf9a45e6ec8395d762084ba611015fafa01baa97e116d3bb7481526b",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.VegaLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.VegaLocker.yara",
+      "sha256": "f4117dbaeb89b9a7b1ea42ba661cd11ece1c916d1e1f7ac6ec0799436fa505a8",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Velso.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Velso.yara",
+      "sha256": "3b792f8fc1cbf45296f417a9f3a37f6edfb845c047cb61c25b5f01379c88fc61",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.WannaCry.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.WannaCry.yara",
+      "sha256": "dec52063b1fac825c0ba91302dfa2329cba5c64eeb81f284a3c72e484a16a930",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.WaspLocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.WaspLocker.yara",
+      "sha256": "76247dc093ac8fe644f2899ab4931e6691b0d005d7c14ea57f21d595c54a7ec4",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Wastedlocker.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Wastedlocker.yara",
+      "sha256": "7faacf86c6813788f5954bef4b9ceb90e338d20bceae309569e7b3c19678b82f",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.WinWord64.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.WinWord64.yara",
+      "sha256": "e4c61195eee7fb703fa0dd2f9e1d80c9daa59b7e700f0ad36d52599f7f79607a",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.WsIR.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.WsIR.yara",
+      "sha256": "519b2a786610b9e7be29466a01c0e7ec9842a58c6d1cd0d0fc503bcfa39be172",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Xorist.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Xorist.yara",
+      "sha256": "d13fdaaa32f772fc3e5684e3593fcc89c54adc51f9c79f5614c20299bdb539a5",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Zeoticus.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Zeoticus.yara",
+      "sha256": "9eec2b7ac462907feccbc23b3b1a7fae9f68533dfef5ed8f3d1ffcae5698d4e9",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Zeppelin.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Zeppelin.yara",
+      "sha256": "21827f4bf0a8be7c62d57d5912914ed11a3634efdc5dea2af68df5e531ff0c0f",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.ZeroCrypt.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.ZeroCrypt.yara",
+      "sha256": "c8291096b5de41f18b2d9b4c843945ebcaf9ab7349a87766d82d105e1e28b5f3",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Zhen.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Zhen.yara",
+      "sha256": "3c059d23bee490fdec3403a16e2596ada86f46fd9efaa07083fab47fcd5a0ded",
+      "rules": 1
+    },
+    "RL_Win32.Ransomware.Zoldon.yara": {
+      "path": "yara/ransomware/Win32.Ransomware.Zoldon.yara",
+      "sha256": "3f1755d82dc2a2179b39555bd705bdc3ac01efc21fff61b8c34ed416780fb2bb",
+      "rules": 1
+    },
+    "RL_Win32.Trojan.BiBiWiper.yara": {
+      "path": "yara/trojan/Win32.Trojan.BiBiWiper.yara",
+      "sha256": "ed9403c246023339f6cd60e640e737fc9ca13403211c122488b60d3bd3911c7a",
+      "rules": 1
+    },
+    "RL_Win32.Trojan.CaddyWiper.yara": {
+      "path": "yara/trojan/Win32.Trojan.CaddyWiper.yara",
+      "sha256": "f8ec3c8b660e566962b8e3c342b5642d6cb9e47655bdca8bd0aef242c48e7b62",
+      "rules": 1
+    },
+    "RL_Win32.Trojan.Dridex.yara": {
+      "path": "yara/trojan/Win32.Trojan.Dridex.yara",
+      "sha256": "15bef64501ab693d808c0e136580a5b69a8b2f7ddcb609feea0258b2788a5515",
+      "rules": 1
+    },
+    "RL_Win32.Trojan.Emotet.yara": {
+      "path": "yara/trojan/Win32.Trojan.Emotet.yara",
+      "sha256": "990a5f92fcd4ff544c3fe1dc281f52238120216e49138ccf98da849217102347",
+      "rules": 1
+    },
+    "RL_Win32.Trojan.HermeticWiper.yara": {
+      "path": "yara/trojan/Win32.Trojan.HermeticWiper.yara",
+      "sha256": "555520faa6696fff03d705d4c4d758f5467810199eae4d84575efa1999c5e855",
+      "rules": 1
+    },
+    "RL_Win32.Trojan.IsaacWiper.yara": {
+      "path": "yara/trojan/Win32.Trojan.IsaacWiper.yara",
+      "sha256": "9c8ccd047840bfd24a00a1455645656a76590f8f56a774c3d0416cfeaebc376e",
+      "rules": 1
+    },
+    "RL_Win32.Trojan.PathWiper.yara": {
+      "path": "yara/trojan/Win32.Trojan.PathWiper.yara",
+      "sha256": "31711adb42d9714a90a51cb4ee9b864479e022d693035e36d01341f02e86651c",
+      "rules": 1
+    },
+    "RL_Win32.Trojan.TrickBot.yara": {
+      "path": "yara/trojan/Win32.Trojan.TrickBot.yara",
+      "sha256": "4b159047d8a35eca7f9684eca8cc94d9be252638268cfd21659960743439966c",
+      "rules": 1
+    },
+    "RL_Win32.Virus.Awfull.yara": {
+      "path": "yara/virus/Win32.Virus.Awfull.yara",
+      "sha256": "b1163888dada4a82d6def03adb5bf2253fbe7960b9b614f434779abc1a4223ef",
+      "rules": 1
+    },
+    "RL_Win32.Virus.Cmay.yara": {
+      "path": "yara/virus/Win32.Virus.Cmay.yara",
+      "sha256": "a74a0b777e150658368de4030860b9f53aa96c407c805a2c571b3539a94e47cb",
+      "rules": 1
+    },
+    "RL_Win32.Virus.DeadCode.yara": {
+      "path": "yara/virus/Win32.Virus.DeadCode.yara",
+      "sha256": "1f8101c774396304665eeb0d048e6e25ac0178d73abb34a9a5414dcc08a892d5",
+      "rules": 1
+    },
+    "RL_Win32.Virus.Elerad.yara": {
+      "path": "yara/virus/Win32.Virus.Elerad.yara",
+      "sha256": "06723e31d19989fe4a9ca912c5ad4172c4aba57b73b7db3d5fca8f4bbfe5f2b0",
+      "rules": 1
+    },
+    "RL_Win32.Virus.Greenp.yara": {
+      "path": "yara/virus/Win32.Virus.Greenp.yara",
+      "sha256": "50eb146098dcd60168b0d10018636874136b4581ef27399defc7f898562d9c3d",
+      "rules": 1
+    },
+    "RL_Win32.Virus.Mocket.yara": {
+      "path": "yara/virus/Win32.Virus.Mocket.yara",
+      "sha256": "dc24fbac24c9c128e27a51e359bfcba23adb81e25d89cf602152500b8eac33e1",
+      "rules": 1
+    },
+    "RL_Win32.Virus.Negt.yara": {
+      "path": "yara/virus/Win32.Virus.Negt.yara",
+      "sha256": "b57b44278444a79018974d6e6a9d178361216463fc0cd2a29c3fa7471910f664",
+      "rules": 1
+    },
+    "RL_Win64.Backdoor.BackConnect.yara": {
+      "path": "yara/backdoor/Win64.Backdoor.BackConnect.yara",
+      "sha256": "04caad9a456b45712a3f1efff376d1dc16b0d10203a0e5465e433e7c82ed885f",
+      "rules": 1
+    },
+    "RL_Win64.Backdoor.EggStremeFuel.yara": {
+      "path": "yara/backdoor/Win64.Backdoor.EggStremeFuel.yara",
+      "sha256": "776b989c2e22b8fe21dd1426c4a14084f6e96f6fcef4ab88e220de3a323a4aec",
+      "rules": 1
+    },
+    "RL_Win64.Backdoor.Konni.yara": {
+      "path": "yara/backdoor/Win64.Backdoor.Konni.yara",
+      "sha256": "ff76606ee18d15a6de590dbdbbb55e9b75efedf38f9c1bac7c54fa3cc68e7e28",
+      "rules": 1
+    },
+    "RL_Win64.Backdoor.Minodo.yara": {
+      "path": "yara/backdoor/Win64.Backdoor.Minodo.yara",
+      "sha256": "8ba9d4051e0f81f14118c1e6dbe082111958a82ac864f5bb2c4c2a9b5b750757",
+      "rules": 1
+    },
+    "RL_Win64.Backdoor.MiyaRAT.yara": {
+      "path": "yara/backdoor/Win64.Backdoor.MiyaRAT.yara",
+      "sha256": "774c8df0f403cb7f7b6edd7c6421c22dfeeed9108fd4d58b5ad18e50ea770807",
+      "rules": 1
+    },
+    "RL_Win64.Backdoor.SideTwist.yara": {
+      "path": "yara/backdoor/Win64.Backdoor.SideTwist.yara",
+      "sha256": "801deaef65ec02d48b9a8feec2c8d87f114cbf26cf3f52dc49f7faa9491162a9",
+      "rules": 1
+    },
+    "RL_Win64.Backdoor.Voldemort.yara": {
+      "path": "yara/backdoor/Win64.Backdoor.Voldemort.yara",
+      "sha256": "e8874906bd89b94d2c1c589f29cf3de9012bee3214c74252a4f123317d6e043a",
+      "rules": 1
+    },
+    "RL_Win64.Backdoor.wmRAT.yara": {
+      "path": "yara/backdoor/Win64.Backdoor.wmRAT.yara",
+      "sha256": "c70afc36253e5fdafe4cd948093edb2a370a718993393b78316ae14fa8d9a59a",
+      "rules": 1
+    },
+    "RL_Win64.Infostealer.Daolpu.yara": {
+      "path": "yara/infostealer/Win64.Infostealer.Daolpu.yara",
+      "sha256": "68ed8dd25401b00a2d0c5adc0dae396d1748b98bfb009201123fefc09721bb76",
+      "rules": 1
+    },
+    "RL_Win64.Infostealer.Skuld.yara": {
+      "path": "yara/infostealer/Win64.Infostealer.Skuld.yara",
+      "sha256": "3d00b5d8f71140ea8b3b145249cc250854e2938ca4582b29bedf3f35cb57a715",
+      "rules": 1
+    },
+    "RL_Win64.Infostealer.WeaselStore.yara": {
+      "path": "yara/infostealer/Win64.Infostealer.WeaselStore.yara",
+      "sha256": "72f2fea93afc71108c3ee4bd480d7df18139ee0e2c57b357d34c3028af8eaef3",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Ako.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Ako.yara",
+      "sha256": "b44a2086fc070fdb27d4bf56a80981df50346d45796f3f132e01c9c1729b67fa",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Albabat.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Albabat.yara",
+      "sha256": "1364e8ac86a2562d57616fd8ac294454485ae3b05550af01e6e89f56d98fe36c",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.AntiWar.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.AntiWar.yara",
+      "sha256": "38f7a409702e95b9247f188a1f8404d1e48a65ef505ec9a56ca652d778afc03a",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.AwesomeScott.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.AwesomeScott.yara",
+      "sha256": "7887d208891b088ba2a7c050d985e038a48994df88b53541782478af53d4493a",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.BlackBasta.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.BlackBasta.yara",
+      "sha256": "da39458b480e93b600442f602b851fbde54c5e415ac92012db96126d38c10f82",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Cactus.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Cactus.yara",
+      "sha256": "a454ddcfe5b6ffe22fd09957bb071f4064994d2b9ae324376c25880bb001c7d5",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Curator.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Curator.yara",
+      "sha256": "c624e31d54474d4d184887f27efa8216eb364266ea6c5b48277f71709b086b5c",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.DST.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.DST.yara",
+      "sha256": "6dbc46f4b00d7a5b1a2839987815b1a974baeee6a4abb1d6b81be01b585dda07",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.HermeticRansom.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.HermeticRansom.yara",
+      "sha256": "ba197e289d155a3af00997e8fcafab4799445fd4a31a30dd8c7a48749e299777",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.HotCoffee.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.HotCoffee.yara",
+      "sha256": "48a5ce326e73beef055ac7c44542bf112956ba7f7bfe99990af3b202a7acceda",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Nokoyawa.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Nokoyawa.yara",
+      "sha256": "86c7103eec0d910bc3a3f4f1d53c3024bf7df2c767c7248db5077df5a6726bae",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Pandora.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Pandora.yara",
+      "sha256": "f2696bb72a5d4b038dc979f317b9926de3b1b9a520e5648abd92a35551ad28bc",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.RedRoman.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.RedRoman.yara",
+      "sha256": "7b00dba6a3d7c3251ae70483ee56bfe920497b0d79372d5d55e1aade366ba9dd",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Rook.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Rook.yara",
+      "sha256": "f76f796cb6c834fe9bafb9578c4d20038a232542ed3ad16f43daf12282f95b86",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.SeedLocker.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.SeedLocker.yara",
+      "sha256": "fdcc9df32f96de00bcb7be66089c90a198c3cf899e2c0d1592da52da1a4427c9",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Seth.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Seth.yara",
+      "sha256": "b4d618892ba1f5043c1124081138cc1acdbefd4c77416696200a918b0ddbfef7",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Solaso.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Solaso.yara",
+      "sha256": "c6f8be2b924a7a124f023bc20e6aa80c806ea57b8473a82f6322baad1c39bf30",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Vovalex.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Vovalex.yara",
+      "sha256": "02b18f27fd3a2ecec8ff605a1813ca4b63f4342745a1eb838b96c5ca414b3866",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Warlock.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Warlock.yara",
+      "sha256": "580112df7013902596c34cc001370270965325609952c8324cebe834316290ac",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.WhiteBlackCrypt.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.WhiteBlackCrypt.yara",
+      "sha256": "c1cecd6df5a23e019c2b06b1f7373cec1f75b9fe3514447b15a8e9f4eb23fe5a",
+      "rules": 1
+    },
+    "RL_Win64.Ransomware.Wintenzz.yara": {
+      "path": "yara/ransomware/Win64.Ransomware.Wintenzz.yara",
+      "sha256": "39b0f623d6584e59585b3975841eff5e7bc93f4ddb891871d155670dc2c15dc0",
+      "rules": 1
+    },
+    "SB_crime_andromeda_jun17.yar": {
+      "path": "yara/crime_andromeda_jun17.yar",
+      "sha256": "6a3433c750cd2e5b3ca5ac36f3918a632cf57ab8b166cf45b3cfc7a67063c628",
+      "rules": 1
+    },
+    "SB_crime_antifw_installrex.yar": {
+      "path": "yara/crime_antifw_installrex.yar",
+      "sha256": "c0fa3acbe3236c11620b08cb8b986a43dd2b219d558dcefdb9240a79b467dec1",
+      "rules": 1
+    },
+    "SB_crime_bad_patch.yar": {
+      "path": "yara/crime_bad_patch.yar",
+      "sha256": "ff3d864fc71152a9eab80b6c139fee63054ce9fdfbe4c312a2a01bb8cbe35516",
+      "rules": 2
+    },
+    "SB_crime_badrabbit.yar": {
+      "path": "yara/crime_badrabbit.yar",
+      "sha256": "1bff4ed6414702a28b4452135b9171d7c1190aa1d63ac15dc4b086c0360b4d45",
+      "rules": 2
+    },
+    "SB_crime_bazarbackdoor.yar": {
+      "path": "yara/crime_bazarbackdoor.yar",
+      "sha256": "05b3ddf4032d075db1ea5977f6eac0ae8ead2a651551a3938835cbcc829353bc",
+      "rules": 1
+    },
+    "SB_crime_bernhard_pos.yar": {
+      "path": "yara/crime_bernhard_pos.yar",
+      "sha256": "3a06fe0885470dc820826016b55f5bd4728d1968a0d08da057982f83bc794e98",
+      "rules": 1
+    },
+    "SB_crime_bluenoroff_pos.yar": {
+      "path": "yara/crime_bluenoroff_pos.yar",
+      "sha256": "ec639054f1c59674a285beee69666f0583f2b096c77a91ddbac48703df12d339",
+      "rules": 1
+    },
+    "SB_crime_buzus_softpulse.yar": {
+      "path": "yara/crime_buzus_softpulse.yar",
+      "sha256": "e380fe5e1e92c432967c7769fdb7819ab053e0d4f2aa99b49bbb30d3320d5c3b",
+      "rules": 1
+    },
+    "SB_crime_cmstar.yar": {
+      "path": "yara/crime_cmstar.yar",
+      "sha256": "6c65cf72c47c5b8c99e3ca5f3a724eeb2f2d65cb553d341250944beb983e0037",
+      "rules": 1
+    },
+    "SB_crime_cn_campaign_njrat.yar": {
+      "path": "yara/crime_cn_campaign_njrat.yar",
+      "sha256": "eb5c61a6bbb14a632105287ede03d5ff67fa0402e17a40277dc165ada44963ef",
+      "rules": 7
+    },
+    "SB_crime_cn_group_btc.yar": {
+      "path": "yara/crime_cn_group_btc.yar",
+      "sha256": "4c634fe3f877b581b929b165c00bd68ac373899a2163fda3774c41a27ba2e8aa",
+      "rules": 3
+    },
+    "SB_crime_cobaltgang.yar": {
+      "path": "yara/crime_cobaltgang.yar",
+      "sha256": "f0cd03747f75fc1a1e4ceb63dd0767a4b0983c7fbd86dd966a244cf323ed4db7",
+      "rules": 4
+    },
+    "SB_crime_corkow_dll.yar": {
+      "path": "yara/crime_corkow_dll.yar",
+      "sha256": "ef17a4daae32f4eb56108c25af493c5f83f0db391cf41a63acd087cf5c59bc64",
+      "rules": 1
+    },
+    "SB_crime_covid_ransom.yar": {
+      "path": "yara/crime_covid_ransom.yar",
+      "sha256": "e7a520bc873b320e4ccc9e3b8fbc047fa6107d7879a8d844aec04685e48d086f",
+      "rules": 1
+    },
+    "SB_crime_credstealer_generic.yar": {
+      "path": "yara/crime_credstealer_generic.yar",
+      "sha256": "1c93bd7fc65421432620cbbfeafa6d51e7be16287ddbb9dedb9646cc68e9fe8f",
+      "rules": 1
+    },
+    "SB_crime_crypto_miner.yar": {
+      "path": "yara/crime_crypto_miner.yar",
+      "sha256": "a9bc0e768fadacf17116ebd2e5c5bd267a651dad03433b0effa733f8920e54ff",
+      "rules": 2
+    },
+    "SB_crime_dearcry_ransom.yar": {
+      "path": "yara/crime_dearcry_ransom.yar",
+      "sha256": "aee882406772826c2aa26988cb8c1c8decc8ad9b61dd73380c6e323ddf01c34e",
+      "rules": 2
+    },
+    "SB_crime_dexter_trojan.yar": {
+      "path": "yara/crime_dexter_trojan.yar",
+      "sha256": "b6e175f5a3c610c24f3f93476cef7d73246299230a1a9e1613190daf9de6c57f",
+      "rules": 1
+    },
+    "SB_crime_emotet.yar": {
+      "path": "yara/crime_emotet.yar",
+      "sha256": "515869fa046299535d06927abe835c576c276b192b3739f83c2595f5ae0fd276",
+      "rules": 5
+    },
+    "SB_crime_enfal.yar": {
+      "path": "yara/crime_enfal.yar",
+      "sha256": "b4d814ef48a6730c5033fd8c5b6f38baf2e54cc83d33ce459cf34ee4a6d0aca0",
+      "rules": 2
+    },
+    "SB_crime_envrial.yar": {
+      "path": "yara/crime_envrial.yar",
+      "sha256": "5eefbce601a784df32b0720da8108eb9eca1fd165b954f2563a44e280f37fe1f",
+      "rules": 1
+    },
+    "SB_crime_eternalrocks.yar": {
+      "path": "yara/crime_eternalrocks.yar",
+      "sha256": "be58babccc2e109a2a6efe8eac3872d54f07b2f9bda51bcd4f043f2a48ba1163",
+      "rules": 2
+    },
+    "SB_crime_evilcorp_dridex_banker.yar": {
+      "path": "yara/crime_evilcorp_dridex_banker.yar",
+      "sha256": "a045b642432c9a1d5586e1bf4e2e4be993622acae6f14619243b08a35fc17f6c",
+      "rules": 2
+    },
+    "SB_crime_fareit.yar": {
+      "path": "yara/crime_fareit.yar",
+      "sha256": "268afb931800e0389124e83e5d76cd0a172f65e0bf76a09d485703066c7a4e94",
+      "rules": 1
+    },
+    "SB_crime_fireball.yar": {
+      "path": "yara/crime_fireball.yar",
+      "sha256": "13bca5ff8df2da1aedf361c1fbafaa791a2354e19253b7aa4331c0e2d3a6aa2a",
+      "rules": 9
+    },
+    "SB_crime_floxif_flystudio.yar": {
+      "path": "yara/crime_floxif_flystudio.yar",
+      "sha256": "25619ffe3f5944ab823505a92c6a6ea87b055fd4b490aa09eea7c6c015b47829",
+      "rules": 2
+    },
+    "SB_crime_gamaredon.yar": {
+      "path": "yara/crime_gamaredon.yar",
+      "sha256": "589b3cb85e63c02d34a45e3d7da3e9e67c0d367532a2be8629902d07678e194b",
+      "rules": 1
+    },
+    "SB_crime_goldeneye.yar": {
+      "path": "yara/crime_goldeneye.yar",
+      "sha256": "c619d42f6456f991725a9f47423c7088bb7f33fdc5a855469053a0e7d8deadf8",
+      "rules": 2
+    },
+    "SB_crime_gozi_crypter.yar": {
+      "path": "yara/crime_gozi_crypter.yar",
+      "sha256": "5245c7114927305f720d732f847beb16c71af67a5e3ac66c9f778a6342d94ffd",
+      "rules": 1
+    },
+    "SB_crime_guloader.yar": {
+      "path": "yara/crime_guloader.yar",
+      "sha256": "4572f9f9e3606e331faf434973a5bd6a75b56b697156f6fdc151711342d311e1",
+      "rules": 1
+    },
+    "SB_crime_hermes_ransom.yar": {
+      "path": "yara/crime_hermes_ransom.yar",
+      "sha256": "dbb2876b36865fcf629f94cf18ba7c85b6f139f46331df27d729095610f8bdc1",
+      "rules": 1
+    },
+    "SB_crime_icedid.yar": {
+      "path": "yara/crime_icedid.yar",
+      "sha256": "2576ca0c24b59abbe035105b2e351c38673cf1a6310cc636f5a2068456f328f4",
+      "rules": 4
+    },
+    "SB_crime_kasper_oct17.yar": {
+      "path": "yara/crime_kasper_oct17.yar",
+      "sha256": "9fd10eadaa6b9e4373fa548c40c747a0c99b6578149e2afc8b0490f85966d537",
+      "rules": 1
+    },
+    "SB_crime_kins_dropper.yar": {
+      "path": "yara/crime_kins_dropper.yar",
+      "sha256": "9a895e31c65591d3a15f20443e1cf7e99a677735d397cc23e3b598f0c776d4b2",
+      "rules": 2
+    },
+    "SB_crime_kr_malware.yar": {
+      "path": "yara/crime_kr_malware.yar",
+      "sha256": "05cf97ce14d5df9ee0333bb422e6163b585bf91db5f34a9879e3cd8ed09ac6ae",
+      "rules": 1
+    },
+    "SB_crime_kraken_bot1.yar": {
+      "path": "yara/crime_kraken_bot1.yar",
+      "sha256": "aedeafd0a533ae7099cae1fd0a7f69ef727d77a824352213c9e94a2251ff10d7",
+      "rules": 1
+    },
+    "SB_crime_kriskynote.yar": {
+      "path": "yara/crime_kriskynote.yar",
+      "sha256": "e7b03d0193b447e18c7137a947c24aabb31d98c9e604e9a9ab47d8391c2674c5",
+      "rules": 3
+    },
+    "SB_crime_locky.yar": {
+      "path": "yara/crime_locky.yar",
+      "sha256": "429ac47d433dd2dfb16924fbc7e4254237b56ab38f81666fb15346ab14ab3ce8",
+      "rules": 1
+    },
+    "SB_crime_loki_bot.yar": {
+      "path": "yara/crime_loki_bot.yar",
+      "sha256": "7b2755d48cff6f82d652298e2013dd94b5c1c142bb6a906c95fad61234bd6305",
+      "rules": 2
+    },
+    "SB_crime_mal_grandcrab.yar": {
+      "path": "yara/crime_mal_grandcrab.yar",
+      "sha256": "a726d5c85237b4f40d69c4a3de9207ac23510d9b6fabe1fbd1d80d1a36d3018b",
+      "rules": 1
+    },
+    "SB_crime_mal_nitol.yar": {
+      "path": "yara/crime_mal_nitol.yar",
+      "sha256": "882ffd622ffbadca01a4b47ffe85528f87c351bfa517a8e14b3c7fcb37ab75e5",
+      "rules": 1
+    },
+    "SB_crime_mal_ransom_wadharma.yar": {
+      "path": "yara/crime_mal_ransom_wadharma.yar",
+      "sha256": "d435a8c6347c4a618937f85bc5192738d9e6d68e3a535c031a0a4bd27d13a1b4",
+      "rules": 1
+    },
+    "SB_crime_malumpos.yar": {
+      "path": "yara/crime_malumpos.yar",
+      "sha256": "29ac7b184ff1af96d2d5aef103dfd44e377fa0f7c5d37dac45c7983fd3cbfc15",
+      "rules": 1
+    },
+    "SB_crime_malware_generic.yar": {
+      "path": "yara/crime_malware_generic.yar",
+      "sha256": "93b1c9d8e841b27018547854dd683d04ddb507fe95aebfcf438e40fab2b74b17",
+      "rules": 4
+    },
+    "SB_crime_malware_set_oct16.yar": {
+      "path": "yara/crime_malware_set_oct16.yar",
+      "sha256": "3019f37b5aa5bb88c72ad417b37200818479609e671ceaec381b12eb15365db3",
+      "rules": 7
+    },
+    "SB_crime_maze_ransomware.yar": {
+      "path": "yara/crime_maze_ransomware.yar",
+      "sha256": "efc919e68025126e8dfc39bd6465ef2153e07a8e9be2ac739787a91e116e1235",
+      "rules": 1
+    },
+    "SB_crime_mikey_trojan.yar": {
+      "path": "yara/crime_mikey_trojan.yar",
+      "sha256": "21d1a61157d48d59f8e2cdf11e3b47dbcc9b65522ca138c29286395ad0b2e160",
+      "rules": 1
+    },
+    "SB_crime_mywscript_dropper.yar": {
+      "path": "yara/crime_mywscript_dropper.yar",
+      "sha256": "a43796e73963d7c13d9b3ca06e017b0ed84cd65adbf9d2f3b256a278b1387d71",
+      "rules": 1
+    },
+    "SB_crime_nansh0u.yar": {
+      "path": "yara/crime_nansh0u.yar",
+      "sha256": "325d0f14391fb7759280ef8a5763a577dbefae1aa475d1f43a8362772ddb1b49",
+      "rules": 7
+    },
+    "SB_crime_nkminer.yar": {
+      "path": "yara/crime_nkminer.yar",
+      "sha256": "c12340728af7cb6ff3dd03694af778e21b28a6e8e108549e2e300396b40f2b23",
+      "rules": 1
+    },
+    "SB_crime_nopetya_jun17.yar": {
+      "path": "yara/crime_nopetya_jun17.yar",
+      "sha256": "7e3efd2fb3d1aa2b4c5294f583785ffa246e1559cefc7f8c248178c122a61f0e",
+      "rules": 1
+    },
+    "SB_crime_parallax_rat.yar": {
+      "path": "yara/crime_parallax_rat.yar",
+      "sha256": "af94883d02f79a13b9360210564950a2470cf29406f92820df3ab182878f3c75",
+      "rules": 2
+    },
+    "SB_crime_ransom_conti.yar": {
+      "path": "yara/crime_ransom_conti.yar",
+      "sha256": "4a6887c48668c674603ac7aea2cdd8590b7355d20ac9984415f386542c1f9789",
+      "rules": 1
+    },
+    "SB_crime_ransom_darkside.yar": {
+      "path": "yara/crime_ransom_darkside.yar",
+      "sha256": "27c4ca64188babd2c97016289696e18112a06a22466b1fef8b68298cc52a6c83",
+      "rules": 4
+    },
+    "SB_crime_ransom_generic.yar": {
+      "path": "yara/crime_ransom_generic.yar",
+      "sha256": "d33a4dc9a76e60ffe0eaae30e0948e32103ef78bd61a0c4cec3bd9228cca7e71",
+      "rules": 1
+    },
+    "SB_crime_ransom_germanwiper.yar": {
+      "path": "yara/crime_ransom_germanwiper.yar",
+      "sha256": "a5e476e28d33ec8b3a1f7acb80471370bb70acce2946100110899eaf3773cd62",
+      "rules": 1
+    },
+    "SB_crime_ransom_lockergoga.yar": {
+      "path": "yara/crime_ransom_lockergoga.yar",
+      "sha256": "9ef897a53112344a4a84d102e6bc67bffac5e891dc3899c12788ecef299af303",
+      "rules": 1
+    },
+    "SB_crime_ransom_prolock.yar": {
+      "path": "yara/crime_ransom_prolock.yar",
+      "sha256": "88234945d6d8125a91de705e59cc82934b629e033088b5bfe4096c08b4b64328",
+      "rules": 1
+    },
+    "SB_crime_ransom_ragna_locker.yar": {
+      "path": "yara/crime_ransom_ragna_locker.yar",
+      "sha256": "0118bf770772571528d6371108341cad332d496deb9f66fae95c1bd77c714954",
+      "rules": 2
+    },
+    "SB_crime_ransom_revil.yar": {
+      "path": "yara/crime_ransom_revil.yar",
+      "sha256": "cb60913a70165b43998bd16838b5f5aefb977bda54975f62b96db95784b03f9f",
+      "rules": 1
+    },
+    "SB_crime_ransom_robinhood.yar": {
+      "path": "yara/crime_ransom_robinhood.yar",
+      "sha256": "ab5696aae4d4bfb0e5e596e19f132d9c03e5ea15095c41255513ee98dae77354",
+      "rules": 1
+    },
+    "SB_crime_ransom_stealbit_lockbit.yar": {
+      "path": "yara/crime_ransom_stealbit_lockbit.yar",
+      "sha256": "a8561c273cde579dc6ff78f1707ded7a615ddb7e62dcddac8f4924d6bf4a4b5b",
+      "rules": 1
+    },
+    "SB_crime_ransom_venus.yar": {
+      "path": "yara/crime_ransom_venus.yar",
+      "sha256": "30fbe41b6301ccf01127e4fc43a6250bf664de08c4f1eb1b690d3340428e4207",
+      "rules": 1
+    },
+    "SB_crime_rat_parallax.yar": {
+      "path": "yara/crime_rat_parallax.yar",
+      "sha256": "4f83b1e4c55cf8cd1c55b7c92b42a6dc516a822e92355f8dc8ed05d5c8b7b6e2",
+      "rules": 1
+    },
+    "SB_crime_revil_general.yar": {
+      "path": "yara/crime_revil_general.yar",
+      "sha256": "5d7731f19ee26ea1a894670ba2054f9e37249718f0aa31d303a89786eabdca37",
+      "rules": 2
+    },
+    "SB_crime_rombertik_carbongrabber.yar": {
+      "path": "yara/crime_rombertik_carbongrabber.yar",
+      "sha256": "a7ef0874f3e175c417d7f500c7f54d6713afda45222838a24672ac83ca34e6f3",
+      "rules": 5
+    },
+    "SB_crime_ryuk_ransomware.yar": {
+      "path": "yara/crime_ryuk_ransomware.yar",
+      "sha256": "f96d71f30b76bac028f8ea7f1e121c0d7d66e209684ac33fabdced32b1600b1c",
+      "rules": 1
+    },
+    "SB_crime_shifu_trojan.yar": {
+      "path": "yara/crime_shifu_trojan.yar",
+      "sha256": "0c6a74a7c92e7b5fdf666dcadb0a8d5c5b4a728f5e4471572173fe475c3a71cb",
+      "rules": 2
+    },
+    "SB_crime_snarasite.yar": {
+      "path": "yara/crime_snarasite.yar",
+      "sha256": "3b97370e885c2df1e512c94542b72091c8d666e610fae4cfbfe6dda4057690f4",
+      "rules": 1
+    },
+    "SB_crime_socgholish.yar": {
+      "path": "yara/crime_socgholish.yar",
+      "sha256": "4f5e66679d221b10111647955507440307cc5427954163c6ffebb2c78d91d340",
+      "rules": 3
+    },
+    "SB_crime_teledoor.yar": {
+      "path": "yara/crime_teledoor.yar",
+      "sha256": "92f3e04666ee8591c6e777e47f4f89bb8bdc0559b34fd1788272e4c0083a92c2",
+      "rules": 1
+    },
+    "SB_crime_trickbot.yar": {
+      "path": "yara/crime_trickbot.yar",
+      "sha256": "d28f3afa406dc736a15e7a20fe7f6dda27f4cb2d8b4737bb6961c78132cee4d3",
+      "rules": 6
+    },
+    "SB_crime_upatre_oct15.yar": {
+      "path": "yara/crime_upatre_oct15.yar",
+      "sha256": "d8c48e62d2f1dda014a4d581e1d80a57c122c4beb929f9d450c9ae6ef3003054",
+      "rules": 1
+    },
+    "SB_crime_wannacry.yar": {
+      "path": "yara/crime_wannacry.yar",
+      "sha256": "b573bec4dabb1e94ebee0665393ed43fe2bb2cd17b8eb6cbc661f75901aa26c2",
+      "rules": 6
+    },
+    "SB_crime_zeus_panda.yar": {
+      "path": "yara/crime_zeus_panda.yar",
+      "sha256": "e28ba9599f5304ab6abe54aabd8705caa0c3d7e8bbdf2846ce3f59c8545a508e",
+      "rules": 1
+    },
+    "SB_gen_cobaltstrike.yar": {
+      "path": "yara/gen_cobaltstrike.yar",
+      "sha256": "fc6960ab5d37100be47618a97307a68f2443292cfd4fbddd96226d55e700dac4",
+      "rules": 1
+    },
+    "SB_gen_dropper_pdb.yar": {
+      "path": "yara/gen_dropper_pdb.yar",
+      "sha256": "2e7ce616b86f808265439c35dab256ae81c86ca5e4ef2d4dc5af71e458520e76",
+      "rules": 1
+    },
+    "SB_gen_imphash_detection.yar": {
+      "path": "yara/gen_imphash_detection.yar",
+      "sha256": "6e4d3908bf04a8569bd5699951ddc42edba2ac7c35f8d9126a1d084617a0648d",
+      "rules": 4
+    },
+    "SB_gen_loaders.yar": {
+      "path": "yara/gen_loaders.yar",
+      "sha256": "39d47f9bf1c18666c6e2452c66040d88b6cab9c197410df6a536e56d23e419ca",
+      "rules": 6
+    },
+    "SB_gen_rats_malwareconfig.yar": {
+      "path": "yara/gen_rats_malwareconfig.yar",
+      "sha256": "504fc7263759d9e740d17736962b587bbebc4d5747a1f52fc337459bcf0abe93",
+      "rules": 41
+    },
+    "SB_gen_suspicious_strings.yar": {
+      "path": "yara/gen_suspicious_strings.yar",
+      "sha256": "6c80d832e67bda9cdf51a7eb111c6fb11cf189b493977a342c5a70686dfa5cae",
+      "rules": 25
+    },
+    "SB_gen_xor_hunting.yar": {
+      "path": "yara/gen_xor_hunting.yar",
+      "sha256": "d7e42a77b37db514c6a7027826d2e83d627eda394010f5085236df0a5918359e",
+      "rules": 2
+    },
+    "SB_mal_avemaria_rat.yar": {
+      "path": "yara/mal_avemaria_rat.yar",
+      "sha256": "f880da003c17af4139d708dd38c9b992137f583b772cc857713565d518b8caa4",
+      "rules": 1
+    },
+    "SB_mal_coralwave_remcos_dropper.yar": {
+      "path": "yara/mal_coralwave_remcos_dropper.yar",
+      "sha256": "8a0509a581ddb3e4d0bc27a640228ef80ae7542f57756bb4c2a402ca842d6767",
+      "rules": 1
+    },
+    "SB_mal_crime_win_pe_godrat_aug25.yar": {
+      "path": "yara/mal_crime_win_pe_godrat_aug25.yar",
+      "sha256": "3f733427b52b2aa1e1c15b26d49eb154ea5a42c42a53d8d12c893f8e7a75d0b9",
+      "rules": 1
+    },
+    "SB_mal_cryp_rat.yar": {
+      "path": "yara/mal_cryp_rat.yar",
+      "sha256": "a6430d45e91368fb6c50583311b9ffe5dfe73eeb5ac9d366969accbfb74305a5",
+      "rules": 1
+    },
+    "SB_mal_fake_document_software.yar": {
+      "path": "yara/mal_fake_document_software.yar",
+      "sha256": "4b91c4ce5092a4747b4b2e1d66bb084102a9d259e76fc71b7315b9e22413ae1c",
+      "rules": 1
+    },
+    "SB_mal_inc_ransomware.yar": {
+      "path": "yara/mal_inc_ransomware.yar",
+      "sha256": "aa815029ab15da9eca43b9e8257b0f836842702a670f07112e83c354e1529551",
+      "rules": 1
+    },
+    "SB_mal_katz_stealer.yar": {
+      "path": "yara/mal_katz_stealer.yar",
+      "sha256": "520cd4dcc1143323ab44ecb4b512b8d388cb69bf3fd343262aa841f67f00dd16",
+      "rules": 5
+    },
+    "SB_mal_kernel_regphantom_mar26.yar": {
+      "path": "yara/mal_kernel_regphantom_mar26.yar",
+      "sha256": "4c4c79d70df159717c0e976d70fb62d088174edbbbd2f01ae3e45f0cc8790ccc",
+      "rules": 1
+    },
+    "SB_mal_octowave_installer_mar25.yar": {
+      "path": "yara/mal_octowave_installer_mar25.yar",
+      "sha256": "662da30366b43101783181e147c1e7d94d22d055db906e603bdbb9ad0fa1acda",
+      "rules": 1
+    },
+    "SB_mal_octowave_loader_mar25.yar": {
+      "path": "yara/mal_octowave_loader_mar25.yar",
+      "sha256": "9298b67dd9d0accbf53c04c18871954bced280b04619e667c27dbd923b34f07e",
+      "rules": 2
+    },
+    "SB_mal_qbot_payloads.yar": {
+      "path": "yara/mal_qbot_payloads.yar",
+      "sha256": "79711ad667a5ae35c0cb1a59e302b3ee9e862157aa6e10d26f11da385f6f0948",
+      "rules": 1
+    },
+    "SB_mal_ralordv1_win_ap25.yar": {
+      "path": "yara/mal_ralordv1_win_ap25.yar",
+      "sha256": "cada68ab1d1255140b46ed3d27c95b5581b469de81e946cb585dd689a9b5e265",
+      "rules": 1
+    },
+    "SB_mal_ransom_gentlemen.yar": {
+      "path": "yara/mal_ransom_gentlemen.yar",
+      "sha256": "5313ef87ff3eceb9c4107a89622eeca5d933e2e2336220435ad89da1e94c2601",
+      "rules": 1
+    },
+    "SB_mal_ransom_lorenz.yar": {
+      "path": "yara/mal_ransom_lorenz.yar",
+      "sha256": "9773667881798d80ce2965c1a0c39bffa2ec5306dc366ecad01b422de57440ff",
+      "rules": 1
+    },
+    "SB_mal_win_akira_apr25.yar": {
+      "path": "yara/mal_win_akira_apr25.yar",
+      "sha256": "78e5d81be5851015f0f928c35f16e568a10847b8e925142440169daace7d729b",
+      "rules": 1
+    },
+    "SB_mal_win_amadey_jun25.yar": {
+      "path": "yara/mal_win_amadey_jun25.yar",
+      "sha256": "6cbe24beae1a9b6e6f797bc0bb2c6b5562e1caec336a186046bb03fbe93fe96d",
+      "rules": 1
+    },
+    "SB_mal_win_go_backorder_loader.yar": {
+      "path": "yara/mal_win_go_backorder_loader.yar",
+      "sha256": "cf80cb1c324ae9567efe1cef757c5513be87d1007b6a6617a9ce87c2f9c0a233",
+      "rules": 1
+    },
+    "SB_mal_win_megazord_apr25.yar": {
+      "path": "yara/mal_win_megazord_apr25.yar",
+      "sha256": "72c79b53c4ab11c33d48f9d24fb196dcdac1051c7af8d31402819cdff35300af",
+      "rules": 1
+    },
+    "SB_mal_wipers_jun25.yar": {
+      "path": "yara/mal_wipers_jun25.yar",
+      "sha256": "67820d983fc7378c134c0d4e0a8d28183137fd4d882ee2abea4885cf6368ff46",
+      "rules": 4
+    }
+  }
+}

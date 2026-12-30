@@ -18,7 +18,7 @@ def create(name,base,paths):
         return hashlib.file_digest(f,'sha256').hexdigest()+'  '+dest.name
 
 if __name__=='__main__':
-    docs=[root/'README.md',*(root/'docs').glob('*')]
+    docs=[root/'README.md',root/'Install-ClamAV.ps1',*(root/'docs').glob('*')]
     packages=[
         create('MalScope-Windows-x64','MalScope',[*(root/'dist/MalScope').rglob('*'),*[f for f in docs if f.suffix!='.py']]),
         create('MalScope-Source','MalScope-source',[*docs,*root.glob('*.py'),root/'requirements.txt',root/'build.ps1',root/'.gitignore',*(root/'assets').rglob('*')])]

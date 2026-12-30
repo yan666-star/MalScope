@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import core
 import evidence
+import clam_engine
 
 if __name__=='__main__' and len(sys.argv)==3 and sys.argv[1]=='--worker':
     sys.exit(core.worker(int(sys.argv[2])))
@@ -137,7 +138,7 @@ class Window(QMainWindow):
                 (self.matrix,[65,144,79,88,96,105,112],[78,163,90,98,103,111,128]),
                 (self.sessions,[139,109,123,91,115,104],[175,122,150,103,136,117]),
                 (self.stats,[66,42,42,42,42,84,84,84,84],[86,60,60,60,60,100,100,100,100]),
-                (self.out,[0,57,60,55,55,75,206,70],[0,65,70,65,65,90,215,75]),
+                (self.out,[0,57,60,68,75,206,70],[0,65,70,75,90,280,75]),
                 (self.queue,[165,65,65,165],[240,70,70,190])]:
                 for j,size in enumerate(small if narrow else normal):
                     if size:
@@ -205,7 +206,7 @@ class Window(QMainWindow):
         self.landscape=Landscape()
         actions=row(btn('选择文件或日志',self.add_files,True),btn('教材证据包',self.add_package),btn('五份真实日志',self.add_logs),None)
         hero_text=col(None,label('恶意代码检测与分析','heroTitle'),
-                      label('YARA 文件检测     /     Sigma 行为日志分析','caption'),actions,None)
+                      label('YARA + ClamAV 文件检测     /     Sigma 日志分析','caption'),actions,None)
         hero_text.layout().setContentsMargins(28,1,10,1)
         hero_text.layout().setSpacing(10)
         stack.addWidget(hero_text)
@@ -248,7 +249,7 @@ class Window(QMainWindow):
         page.layout().setSpacing(16)
         return page
     def demo(self):
-        if self.running:
+        if self.running or self.updater:
             return self.go(1)
         items=[core.infer(f,label='恶意' if f.stem=='positive' else '良性') for f in sorted((core.ASSETS/'demo').iterdir())]
         try:
@@ -258,6 +259,14 @@ class Window(QMainWindow):
 
     def scanner(self):
         self.group=combo(['自编 + 公共','仅自编','仅公共'])
+        self.dual=QCheckBox('启用 ClamAV')
+        self.dual.setToolTip('同批文件统一使用 YARA 与 ClamAV，任一引擎命中即告警。日志仍由 Sigma 回放。')
+        self.av_state=label('','sub')
+        self.av_state.setWordWrap(True)
+        self.updater=None
+        self.update_av=btn('更新病毒库',self.update_clam)
+        self.update_av.setToolTip('通过 FreshClam 联网更新官方库，仅下载特征，不上传文件。')
+        self.dual.setChecked(self.clam_status())
         self.sel_label=combo(['未知','恶意','良性'])
         self.job_name=QLineEdit()
         self.job_name.setPlaceholderText('任务名称（可选）')
@@ -280,9 +289,52 @@ class Window(QMainWindow):
         self.queue.setAccessibleName('待分析文件和日志')
         return col(col(row(btn('文件 / 日志',self.add_files),btn('目录',self.add_dir),btn('CSV 清单',self.add_csv),
                            btn('教材证据包',self.add_package),btn('真实日志',self.add_logs),None,label('新增标签'),self.sel_label),
-                       label('教材 ZIP 请用「教材证据包」导入。拖入普通文件按原始字节扫描。双击可修改标签。','sub'),card=True),
+                       row(self.dual,(self.av_state,1),self.update_av),card=True),
                    row(section('分析队列'),self.qinfo,None,self.remove_button,self.clear_button),
                    self.queue,col(row(self.job_name,self.group,self.begin,self.stop),self.progress,self.step,card=True))
+
+    def clam_status(self):
+        try:
+            snap=clam_engine.snapshot(core.HOME)
+            self.av_state.setText('本地病毒库  ·  '+snap['version'])
+            self.av_state.setToolTip(str(clam_engine.database(core.HOME)))
+            return True
+        except (OSError,ValueError) as ex:
+            self.av_state.setText(str(ex))
+            return False
+
+    def update_clam(self):
+        if self.running or self.updater:
+            return
+        try:
+            exe,args=clam_engine.update_command(core.HOME)
+        except (OSError,ValueError) as ex:
+            return popup(self,ex)
+        self.updater=QProcess(self)
+        self.updater.setWorkingDirectory(str(Path(exe).parent))
+        self.updater.setProcessChannelMode(QProcess.MergedChannels)
+        self.updater.finished.connect(self.update_done)
+        self.updater.errorOccurred.connect(lambda err:self.update_done(-1) if err==QProcess.FailedToStart else None)
+        self.av_state.setText('FreshClam 正在联网更新并校验官方病毒库…')
+        self.update_av.setEnabled(False)
+        self.begin.setEnabled(False)
+        self.updater.start(exe,args)
+
+    def update_done(self,code,*args):
+        proc=self.updater
+        if not proc:
+            return
+        self.updater=None
+        detail=bytes(proc.readAllStandardOutput()).decode('utf8','replace')[-700:]
+        proc.deleteLater()
+        self.update_av.setEnabled(True)
+        self.render_queue()
+        ready=self.clam_status()
+        if code or not ready:
+            popup(self,f'病毒库更新失败（{code}）。请检查网络和磁盘空间。\n'+detail)
+        else:
+            self.dual.setChecked(True)
+            self.av_state.setText('校验完成  ·  '+clam_engine.snapshot(core.HOME)['version'])
 
     def add(self,items):
         have={(x['path'].casefold(),x['kind'],x['case'],x['label']) for x in self.pending}
@@ -389,7 +441,7 @@ class Window(QMainWindow):
         self.qinfo.setText(f'共 {len(self.pending)} 项    ·    标签仅用于评测')
         self.remove_button.setEnabled(False)
         self.clear_button.setEnabled(bool(self.pending))
-        self.begin.setEnabled(bool(self.pending) and not self.running)
+        self.begin.setEnabled(bool(self.pending) and not self.running and not self.updater)
         if not self.running:
             self.progress.setValue(0)
             self.step.setText('就绪' if self.pending else '请添加待分析对象')
@@ -398,15 +450,25 @@ class Window(QMainWindow):
         try:
             groups=[GROUPS,['自编'],['公共']][self.group.currentIndex()]
             name=self.job_name.text().strip() or '本地扫描 · '+core.time.strftime('%m-%d %H:%M')
-            job=core.create_job(name,self.pending,groups)
+            job=core.create_job(name,self.pending,groups,clam=self.dual.isChecked())
         except Exception as e:
             popup(self,e)
             return
         self.launch(job)
 
     def launch(self,job):
+        if self.updater:
+            return popup(self,'请等待病毒库更新完成。')
         if self.running:
             return
+        config=unpack(next(j for j in core.jobs() if j['id']==job)['config'])
+        if config.get('clam'):
+            try:
+                clam_engine.validated(core.HOME,config['clam'])
+            except (ValueError,OSError) as ex:
+                return popup(self,ex)
+        self.update_av.setEnabled(False)
+        self.dual.setEnabled(False)
         self.go(1)
         self.running=job
         self.cancelled=False
@@ -415,7 +477,8 @@ class Window(QMainWindow):
         self.stop.setEnabled(True)
         self.progress.setValue(0)
         self.step.setText('加载规则快照…')
-        self.n=len(unpack(next(j for j in core.jobs() if j['id']==job)['config'])['items'])
+        self.n=len(config['items'])
+        self.using_clam=bool(config.get('clam'))
         self.process=QProcess(self)
         self.process.finished.connect(self.finished)
         self.process.errorOccurred.connect(self.process_error)
@@ -431,7 +494,8 @@ class Window(QMainWindow):
         if self.running:
             with closing(core.db()) as c:
                 n=c.execute('select count(*) from results where job=?',(self.running,)).fetchone()[0]
-            self.step.setText(f'任务 #{self.running}    已处理 {n} / {self.n}    ·    正在分析')
+            state='加载 ClamAV 病毒库并扫描首批文件' if self.using_clam and not n else '正在分析'
+            self.step.setText(f'任务 #{self.running}    已处理 {n} / {self.n}    ·    '+state)
             self.progress.setValue(int(n*100/self.n))
 
     def cancel(self):
@@ -445,6 +509,8 @@ class Window(QMainWindow):
         job=self.running
         self.running=None
         self.timer.stop()
+        self.update_av.setEnabled(True)
+        self.dual.setEnabled(True)
         self.progress.busy(False)
         self.begin.setEnabled(True)
         self.stop.setEnabled(False)
@@ -452,7 +518,9 @@ class Window(QMainWindow):
             core.status(job,'已取消' if self.cancelled else '异常')
             self.step.setText('已停止，已完成的结果保存在历史记录中')
             if not self.cancelled:
-                popup(self,'分析进程异常，请检查 '+str(HOME/f'error-{job}.txt'))
+                path=core.HOME/f'error-{job}.txt'
+                reason=path.read_text('utf8',errors='replace').strip().splitlines()[-1][:350] if path.is_file() and path.stat().st_size else ''
+                popup(self,'分析进程异常，请检查 '+str(path)+'\n'+reason)
         else:
             self.progress.setValue(100)
             self.step.setText('任务已结束，可在历史记录中查看')
@@ -466,20 +534,23 @@ class Window(QMainWindow):
             self.go(2)
 
     def closeEvent(self,event):
+        if self.updater:
+            event.ignore()
+            return popup(self,'请等待病毒库更新完成后关闭。')
         if self.running:
             self.cancel()
             self.process.waitForFinished(3000)
         event.accept()
 
     def results(self):
-        self.find=search('按文件、哈希、规则或课程编号检索',lambda:self.render_results())
-        self.filter=combo(['全部结果','命中','未命中','失败','误报','漏报','文件','日志','样本指纹告警','进程链关联','同宿主待核验','仅会话命中'])
+        self.find=search('搜索文件、哈希、规则、家族、样本簇或行为',lambda:self.render_results())
+        self.filter=combo(['全部结果','命中','未命中','失败','误报','漏报','文件','日志','ClamAV 命中',*ENGINE_CLASSES,*evidence.STATIC_FIELDS.values(),'仅辅助指标','样本指纹告警','进程链关联','同宿主待核验','仅会话命中'])
         self.filter.currentIndexChanged.connect(self.render_results)
         self.summary=label('','sub')
         self.quick={}
         for k,title,symbol,color in [('全部结果','全部对象','archive','#194e43'),('命中','命中','results','#ad4935'),('未命中','未命中','shield','#35695e'),('失败','分析失败','close','#9c6b27')]:
             self.quick[k]=SummaryTile(title,symbol,color,lambda key=k:self.quick_filter(key))
-        self.out=table(['对象','类型','真值','自编','公共','状态','归属 / 错误','秒'],[0,65,70,65,65,90,215,75])
+        self.out=table(['对象','类型','真值','规则数','状态','家族 / 特征 / 归属','秒'],[0,65,70,75,90,280,75])
         self.out.cellDoubleClicked.connect(lambda i,j:self.inspect())
         self.out.symbol='results'
         self.inspect_button=btn('查看证据',self.inspect,True)
@@ -504,18 +575,35 @@ class Window(QMainWindow):
         for r in self.data:
             result='失败' if r['error'] else '命中' if r['hits'] else '未命中'
             verdict='误报' if result=='命中' and r['label']=='良性' else '漏报' if result=='未命中' and r['label']=='恶意' else ''
-            if mode=='样本指纹告警':
+            labels=evidence.static_labels(r) if r['kind']=='文件' else []
+            if mode in ENGINE_CLASSES:
+                if engine_class(r)!=mode:
+                    continue
+            elif mode=='ClamAV 命中':
+                if not any(h.get('engine')=='ClamAV' for h in r['hits']):
+                    continue
+            elif mode in evidence.STATIC_FIELDS.values():
+                field=next(k for k,v in evidence.STATIC_FIELDS.items() if v==mode)
+                if not any(h.get(field) and q in h[field].lower() for h in r['hits']):
+                    continue
+            elif mode=='仅辅助指标':
+                if not evidence.indicator_only(r):
+                    continue
+            elif mode=='样本指纹告警':
                 if not any(h.get('sample_ioc') for h in r['hits']):
                     continue
             elif mode not in ('全部结果',result,r['kind'],verdict,evidence.relation(r) if r['kind']=='日志' else ''):
                 continue
-            if q and q not in (' '.join([r['case'],r['name'],r['sha'],*[h['rule']+' '+h['name'] for h in r['hits']]])).lower():
+            if q and q not in (' '.join([r['case'],r['name'],r['sha'],*labels,*[h['rule']+' '+h['name'] for h in r['hits']]])).lower():
                 continue
             self.visible.append(r)
             for h in r['hits']:
                 tags.update(h['tags'])
-            rows.append([r['name'],r['kind'],r['label'],*[len(vote(r,g)) if g in self.groups else '—' for g in GROUPS],
-                         verdict or result,r['error'] or r.get('note') or r['case'] or '—',r['seconds']])
+            summary=('仅辅助指标 · ' if evidence.indicator_only(r) else '')+' · '.join(v for v in labels if v)
+            if r.get('clam'):
+                summary=' · '.join(x for x in (engine_class(r),r['clam']['signature'],summary) if x)
+            rows.append([r['name'],r['kind'],r['label'],len(vote(r)),
+                         verdict or result,r['error'] or summary or r.get('note') or r['case'] or '—',r['seconds']])
         self.out.prompt='未找到符合条件的记录' if self.data else '完成扫描后，可在这里查看规则命中和证据'
         self.inspect_button.setEnabled(bool(rows))
         fill(self.out,rows)
@@ -745,7 +833,19 @@ class Window(QMainWindow):
         tabs=QTabWidget()
         tabs.addTab(col(row(self.sim_label,None,btn('模拟移除选中规则',self.simulate),btn('重置',self.reset_sim)),self.cont),'规则贡献')
         tabs.addTab(col(row(label('旧任务'),self.compare,None,self.changes_title),self.changes),'版本回归')
-        self.pairs=table(['课程文件','哈希核验日志','YARA','关联 Sigma','综合结果'],[0,180,130,155,130])
+        self.yara_table=table(YARA_COLUMNS,[125,230,85,85,0])
+        self.yara_table.prompt='选择文件评测查看带分类的 YARA 命中'
+        self.yara_table.cellDoubleClicked.connect(self.show_yara_class)
+        tabs.addTab(col(self.yara_table,label('按文件哈希去重，包含未知标签。类别可重叠，双击查看原始记录。','sub')),'YARA 分类')
+        self.dual_table=table(['引擎对照','文件数','占比'],[0,70,90])
+        self.dual_table.prompt='选择已完成双引擎检测的文件任务'
+        self.dual_table.cellDoubleClicked.connect(lambda i,j:self.show_engine_class(i))
+        self.av_table=table(['ClamAV 特征名','文件数'],[0,75])
+        self.av_table.prompt='暂无 ClamAV 特征命中'
+        self.av_table.cellDoubleClicked.connect(lambda i,j:self.show_engine_class(i,True))
+        tabs.addTab(col((row((self.dual_table,4),(self.av_table,5)),1),
+                        label('完整扫描按 SHA-256 去重，含未知标签。双击查看原始结果。','sub')),'双引擎')
+        self.pairs=table(['课程文件','哈希核验日志','静态检测','关联 Sigma','综合结果'],[0,180,130,155,130])
         self.pairs.prompt='需要同一任务中的课程文件和可核验的日志'
         self.pair_summary=label('','accent')
         tabs.addTab(col(self.pair_summary,self.pairs,label('仅列出本任务内同时具备样本和哈希匹配进程或模块的课程文件。按原始快照统计。','sub')),'静动态联查')
@@ -757,6 +857,16 @@ class Window(QMainWindow):
         self.gauge_scope=label('','accent')
         return col(row(self.unit,self.gauge_scope,None,btn('查看误报',self.false_positives),btn('导出原始评测',self.export)),
                    self.gauge,self.meta,self.stats,(tabs,1),label('独有检出按规则计算。— 表示分母为零。日志按整份会话统计，不与文件混算。','sub'))
+
+    def show_yara_class(self,i,j):
+        self.filter.setCurrentText(self.yara_table.item(i,0).text())
+        self.find.setText(self.yara_table.item(i,1).text())
+        self.go(2)
+
+    def show_engine_class(self,i,signature=False):
+        self.find.setText(self.av_table.item(i,0).text() if signature else '')
+        self.filter.setCurrentText('ClamAV 命中' if signature else self.dual_table.item(i,0).text())
+        self.go(2)
 
     def false_positives(self):
         self.find.clear()
@@ -778,9 +888,12 @@ class Window(QMainWindow):
         stats,contrib,note=evaluate(self.data,kind,self.groups,self.off)
         self.meta.setText(note+('   ·   含开发集' if any(r.get('split')=='dev' and r['kind']==kind for r in self.data) else ''))
         self.sim_label.setText(f'模拟移除 {len(self.off)} 条规则    ·    不修改规则库')
-        self.gauge.set_rows(stats)
+        self.gauge.set_rows(stats[-1:])
         self.gauge_scope.setText(stats[-1][0]+'规则'+('  ·  模拟结果' if self.off else ''))
-        fill(self.stats,stats)
+        fill(self.stats,stats[-1:])
+        fill(self.yara_table,yara_breakdown(self.data,self.off) if kind=='文件' else [])
+        fill(self.dual_table,engine_counts(self.data,self.off) if kind=='文件' else [])
+        fill(self.av_table,signature_counts(self.data,self.off) if kind=='文件' else [])
         fill(self.cont,contrib)
         prev=self.compare.currentData()
         changes=regression(core.records(prev),self.data,kind) if prev else []
@@ -806,7 +919,7 @@ class Window(QMainWindow):
             self.tech.setCellWidget(i,3,col(None,bar,None))
 
     def history(self):
-        self.past=table(['任务','创建时间','条目','状态','快照','用时 (s)'],[0,190,85,105,135,100])
+        self.past=table(['任务','创建时间','条目','状态','规则快照','用时 (s)'],[0,190,85,105,135,100])
         self.past.cellDoubleClicked.connect(lambda i,j:self.open_job(i))
         self.past.prompt='暂无历史任务，可从工作概览加载演示数据'
         self.past.symbol='history'
@@ -860,13 +973,18 @@ class Window(QMainWindow):
         self.active.clear()
         rows=[]
         for j in self.history_data:
-            self.active.addItem(f"#{j['id']}  {j['name']}",j['id'])
-            rows.append([j['name'],j['created'],len(unpack(j['config'])['items']),j['status'],j['version'][:12],round(j['seconds'],2)])
+            cfg=unpack(j['config'])
+            name=('双引擎 · ' if cfg.get('clam') else '')+j['name']
+            self.active.addItem(f"#{j['id']}  {name}",j['id'])
+            rows.append([name,j['created'],len(cfg['items']),j['status'],j['version'][:12],round(j['seconds'],2)])
         if not rows:
             self.active.addItem('暂无任务')
         self.active.setCurrentIndex(max(0,self.active.findData(select)))
         self.active.blockSignals(False)
         fill(self.past,rows)
+        for i,j in enumerate(self.history_data):
+            av=unpack(j['config']).get('clam')
+            self.past.item(i,4).setToolTip(j['version']+('\nClamAV · '+av['version'] if av else ''))
         self.filter_history(self.history_filter.text())
         fill(self.recent,[[r[0],r[1][5:16],r[2],r[3]] for r in rows[:6]])
         self.choose()

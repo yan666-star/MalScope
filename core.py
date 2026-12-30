@@ -17,6 +17,8 @@ from functools import lru_cache
 import evidence
 import yara
 import pefile
+import yara_info
+import clam_engine
 from sigma_engine import analyze,compile_sigma
 
 ASSETS=Path(__file__).resolve().parent/'assets'
@@ -25,7 +27,7 @@ COURSE=json.loads((ASSETS/'cases.json').read_text('utf8'))
 CATALOG={x['name']:x for x in COURSE}
 DEFAULT_LOG=Path.home()/'Desktop'/'恶意代码'/'sigma规则'
 GROUPS=('自编','公共')
-VERSION='1.2.3'
+VERSION='1.4.0'
 SUFFIXES=('.yar','.yara','.yml','.yaml')
 LOG_EXT=('.evtx','.xml','.jsonl')
 
@@ -119,7 +121,7 @@ def snapshot(version):
         return unpack(c.execute('select sources from versions where id=?',(version,)).fetchone()[0])
 
 
-def create_job(name,items,groups=GROUPS):
+def create_job(name,items,groups=GROUPS,clam=False):
     files,off=current_rules()
     sources={k:v for k,v in files.items() if k not in off and k.split('/')[0] in groups}
     if not items:
@@ -130,10 +132,13 @@ def create_job(name,items,groups=GROUPS):
                 raise ValueError(g+'组没有启用相应的 '+('YARA' if flag else 'Sigma')+' 规则')
     blob=pack(sources)
     version=digest(blob)
+    config=dict(items=items,groups=groups,engine=VERSION,yara=yara.__version__)
+    if clam and any(it['kind']=='文件' for it in items):
+        config['clam']=clam_engine.snapshot(HOME)
     with closing(db()) as c:
         c.execute('insert or ignore into versions values(?,?)',(version,blob))
         cur=c.execute('insert into jobs(created,name,version,config,status) values(?,?,?,?,?)',
-            (time.strftime('%Y-%m-%d %H:%M:%S'),name,version,pack(dict(items=items,groups=groups,engine=VERSION,yara=yara.__version__)),'排队'))
+            (time.strftime('%Y-%m-%d %H:%M:%S'),name,version,pack(config),'排队'))
         c.commit()
         return cur.lastrowid
 
@@ -201,13 +206,16 @@ def read_csv(path):
 
 class Engine:
     def __init__(self,sources):
+        self.clam=None
         self.sigma=defaultdict(list)
         ys={}
         self.keys={}
+        self.upstreams={}
         for i,(key,src) in enumerate(sources.items()):
             if is_yara(key):
                 ns=f'ns{i}'
                 self.keys[ns]=key
+                self.upstreams[ns]=yara_info.upstream(key,src)
                 ys[ns]=src
             else:
                 ids,test,meta=compile_sigma(src)
@@ -223,12 +231,19 @@ class Engine:
             meta=m.meta
             key=self.keys[m.namespace]
             hit=dict(rule=key+'#'+m.rule,name=m.rule,desc=meta.get('description',''),tags=re.findall(r'T\d{4}(?:\.\d+)?',str(meta.get('ttp',''))),evidence=[],count=1)
+            hit.update(yara_info.classify(m.rule,meta,self.upstreams[m.namespace]))
             for s in m.strings[:18]:
                 for inst in s.instances[:2]:
                     off=inst.offset
                     hit['evidence'].append(dict(id=s.identifier,offset=off,hex=data[max(0,off-8):off+32].hex(' '),sample=inst.matched_data[:80].decode('utf8','replace')))
             hits.append(hit)
         info={'hits':hits,'sections':[],'imports':[],'exports':[]}
+        if self.clam:
+            try:
+                clam_engine.attach(info,self.clam.scan(data))
+            except Exception as ex:
+                info['error']='ClamAV 扫描失败 · '+str(ex)[:300]
+                info['clam']=dict(self.clam.info,status='失败',signature='',scanned=0)
         if data.startswith(b'MZ'):
             pe=None
             try:
@@ -319,11 +334,17 @@ def run(job):
         # directory of evidence or several large PE files in the UI process.
         pending=[(i,it) for i,it in enumerate(items) if i not in done or done[i]['error']]
         files=[(i,it) for i,it in pending if it['kind']=='文件']
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            for start in range(0,len(files),4):
-                batch=[(i,pool.submit(engine.scan,it,known)) for i,it in files[start:start+4]]
-                for pos,future in batch:
-                    save(pos,future.result())
+        if files and conf.get('clam'):
+            engine.clam=clam_engine.Scanner(HOME,conf['clam'])
+        try:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                for start in range(0,len(files),4):
+                    batch=[(i,pool.submit(engine.scan,it,known)) for i,it in files[start:start+4]]
+                    for pos,future in batch:
+                        save(pos,future.result())
+        finally:
+            if engine.clam:
+                engine.clam.close()
         for r in done.values():
             if r['case'] and r['kind']=='文件' and not r['error']:
                 known.setdefault(r['sha'],[r['case']])

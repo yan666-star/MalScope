@@ -73,6 +73,20 @@ def read_package(path, home, catalog):
         return items
 
 
+STATIC_FIELDS={'family':'候选家族','cluster':'样本簇','behavior':'静态行为特征','indicator':'辅助指标'}
+
+
+def static_labels(row):
+    return ['、'.join(sorted({h[key] for h in row['hits'] if h.get(key)})) for key in STATIC_FIELDS]
+
+
+def indicator_only(row,off=()):
+    if row['kind']!='文件' or row['error']:
+        return False
+    active=[h for h in row['hits'] if h['rule'] not in off]
+    return bool(active) and all(h.get('indicator') for h in active)
+
+
 def identity_label(row):
     ids=row.get('identities',[])
     case=row.get('case')
