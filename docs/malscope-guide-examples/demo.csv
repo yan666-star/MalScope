@@ -1,0 +1,3 @@
+﻿case_id,label,file_path,evtx_path,sha256,run_id,split
+,unknown,note.txt,,,demo-file,dev
+,unknown,,activity.jsonl,,demo-log,dev

@@ -2,6 +2,8 @@
 
 Windows x64 本地客户端。打开 dist/MalScope/MalScope.exe，便携包请先整体解压，保留同级 _internal。扫描不需要 Python、联网、虚拟机或管理员权限。它读取离线文件和 Sysmon 事件，不启动或上传样本。ClamAV 首次安装与 FreshClam 在线更新需要联网。
 
+**[用户手册](docs/用户手册.md)** · [快速开始](docs/用户手册.md#start) · [常见问题](docs/用户手册.md#help)
+
 ## 1.4.0 · YARA + ClamAV 双引擎
 
 - **本机使用**　进入「扫描任务」。当本地引擎及三份病毒库可用时，默认勾选「启用 ClamAV」。按「开始分析」，同一任务的所有文件都使用相同选项。日志仍由 Sigma 回放。取消勾选可单用 YARA。首页的合成演示沿用 YARA 与 Sigma。
